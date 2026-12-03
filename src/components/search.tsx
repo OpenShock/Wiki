@@ -1,6 +1,5 @@
 "use client";
 
-import { create } from "@orama/orama";
 import {
   SearchDialog,
   SearchDialogClose,
@@ -14,17 +13,9 @@ import {
 } from "fumadocs-ui/components/dialog/search";
 import { useDocsSearch } from "fumadocs-core/search/client";
 
-function initOrama() {
-  return create({
-    schema: { _: "string" },
-    language: "english",
-  });
-}
-
 export default function CustomSearchDialog(props: SharedProps) {
   const { search, setSearch, query } = useDocsSearch({
     type: "static",
-    initOrama,
   });
 
   return (
