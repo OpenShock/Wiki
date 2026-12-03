@@ -1,4 +1,4 @@
 {
   "title": "Firmware",
-  "pages": ["status-led"]
+  "pages": ["status-led", "serial-commands"]
 }
