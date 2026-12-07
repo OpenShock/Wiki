@@ -15,12 +15,12 @@
   "dependencies": {
     "@radix-ui/react-tabs": "^1.2.1",
     "class-variance-authority": "^0.7.1",
-    "fumadocs-core": "16.19.7",
-    "fumadocs-mdx": "15.6.4",
-    "fumadocs-ui": "16.19.7",
+    "fumadocs-core": "16.19.10",
+    "fumadocs-mdx": "15.6.5",
+    "fumadocs-ui": "16.19.10",
     "hast-util-to-jsx-runtime": "^2.3.7",
     "lucide-react": "^1.84.0",
-    "next": "16.4.6",
+    "next": "16.5.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "remark": "^15.0.1",
@@ -38,11 +38,11 @@
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
-    "oxfmt": "^0.80.0",
+    "oxfmt": "^0.81.0",
     "oxlint": "^1.95.0",
     "postcss": "^8.5.34",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.0.2"
   },
-  "packageManager": "pnpm@11.17.0"
+  "packageManager": "pnpm@11.29.0"
 }
