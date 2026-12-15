@@ -1,12 +1,12 @@
 ---
 title: Share links
-description: Share control of a shocker with anyone via a link. No OpenShock account required.
+description: Share control of a shocker with anyone via a public share link. No OpenShock account required.
 icon: Link
 ---
 
 <Callout type="info" title="What is a Share link?">
-  Share links are a great way to give people control of your shockers without the need of an
-  OpenShock account.
+  Share links (called **Public Shares** on openshock.app) are a great way to give people control of
+  your shockers without the need of an OpenShock account.
 </Callout>
 
 ## What you need
@@ -16,41 +16,46 @@ icon: Link
 
 ## How to create a Share link
 
-1. Open [OpenShock.app](https://openshock.app/).
-2. Go to the **Share Links** section.
-3. Click **Add new share link!**
-4. Give it a **name** (and optionally set an expiry date).
-5. Press **Create**. Your new share link should pop up as a new entry on the page.
+1. Open [openshock.app](https://openshock.app/) and log in.
+2. Select **Public Shares** in the sidebar.
+3. Click **New Share**.
+4. Give it a **name**. You can optionally protect it with a **password**.
+5. Click **Create**. Your new share link shows up as a card on the page.
 
 <Accordions>
   <Accordion title="Images (click to expand)">
-    ![Find share links](../../static/guides/how-to-sharelinks/findshocklinks.png)
+    ![Public Shares page with the New Share button](../../static/guides/how-to-sharelinks/public-shares-new.png)
 
-    ![Add new share link](../../static/guides/how-to-sharelinks/addnewsharelink.png)
+    ![Create public share dialog](../../static/guides/how-to-sharelinks/public-share-create-dialog.png)
 
-    ![Create share link](../../static/guides/how-to-sharelinks/createshocklink.png)
-
-    ![Share link created](../../static/guides/how-to-sharelinks/sharelinkcreated.png)
+    ![Public share created](../../static/guides/how-to-sharelinks/public-shares-list.png)
 
   </Accordion>
 </Accordions>
 
 ### Add a Shocker to the Link
 
-1. Click on the newly created link.
-2. Open the **context menu** _(the three dots on the right side of the link)_.
-3. Click on **Add shocker**.
-4. Select your Shocker.
-5. Press **Add** _(repeat to add more shockers)_. You should be able to see the shocker controls now.
+1. Open the share link's menu _(the **⋯** button on its card)_ and select **Edit**.
+2. In the **Shockers** section, click **Add Shocker**.
+3. Select your shocker(s).
+4. Click **Add Shockers**. The shocker now appears in the **Shockers** section.
 
 <Accordions>
   <Accordion title="Images (click to expand)">
-    ![Add shocker to share link](../../static/guides/how-to-sharelinks/addshockertosharelink.png)
+    ![Public share menu with the Edit option](../../static/guides/how-to-sharelinks/public-share-menu-edit.png)
 
-    ![Add shocker to share link 2](../../static/guides/how-to-sharelinks/addshockertosharelink2.png)
+    ![Add shockers dialog](../../static/guides/how-to-sharelinks/public-share-add-shocker.png)
 
   </Accordion>
 </Accordions>
+
+### Send the link
+
+Copy the link from the share link's card (or from the **Link** field on its edit page) with the copy button, and send it to whoever should control your shocker.
+
+When they open it, they can **Enter as Guest** without an account, or log in with their OpenShock account.
+
+![Public share opened by a guest](../../static/guides/how-to-sharelinks/public-share-guest-enter.png)
 
 **That's it.** Everyone you send the share link to can now control your shocker. 🎉
 
@@ -62,41 +67,52 @@ icon: Link
 
 <Callout type="info">
   You can set limits to **intensity**, **duration** or what kind of **command** someone can use for
-  each share link. You can also **Pause** the link so nobody can send commands with this link.
+  each shocker in a share link. You can also **pause** a shocker in the link so nobody can send
+  commands to it.
 </Callout>
+
+All of the following is done on the share link's edit page: go to your [Public Shares](https://openshock.app/shares/public), open the share link's menu _(the **⋯** button on its card)_ and select **Edit**.
 
 ### Edit the limits
 
-1. Go to your [share link page](https://openshock.app/shares/public) and select the share link you want to edit.
-2. Open the share link's **context menu**.
-3. Select **Edit Mode**. The shocker controls should change to orange, indicating **Edit Mode**.
-4. Set the maximum **_intensity_**, **_duration_** and choose what kind of **_command_** can be sent.
-5. To exit Edit Mode, open the context menu and select **Edit Mode** again. This will return the controls to their normal color.
+1. In the **Shockers** section, find the shocker you want to limit.
+2. Toggle which **commands** can be sent: **Shock**, **Vibrate**, **Sound** and **Live Control**.
+3. Set the **Max Intensity** and **Max Duration**.
+4. Click **Save Changes** at the bottom of the **Shockers** section.
 
 <Accordions>
   <Accordion title="Images (click to expand)">
-    ![Edit link limits](../../static/guides/how-to-sharelinks/editlinkllimits.png)
-
-    ![Edit interface](../../static/guides/how-to-sharelinks/editinterface.png)
-
+    ![Shocker limits in a public
+    share](../../static/guides/how-to-sharelinks/public-share-edit-shocker.png)
   </Accordion>
 </Accordions>
 
 **That's it.** 🎉
 
-### Pause your Share link
+### Pause a shocker in your Share link
 
-<Callout type="info">A paused link will not accept any commands.</Callout>
+<Callout type="info">A paused shocker will not accept any commands from this share link.</Callout>
 
-1. Go to your [share link page](https://openshock.app/shares/public) and select the share link you want to **_pause_**.
-2. Click on the little pause icon next to the share link's name. It should now **_blur_** the shocker controls, telling you it's paused.
-3. To un-pause the share link again, simply click on the `Play Icon`.
+1. In the **Shockers** section, click the **pause icon** next to the shocker's name. It is now marked as **Paused for this share**.
+2. To un-pause it again, click the **play icon**.
+
+To remove a shocker from the share link entirely, click the **trash icon** next to it.
+
+### Name, custom URL, expiry and password
+
+In the **Settings** card on the edit page you can:
+
+- Change the **name** of the share link.
+- Set a **custom URL**, so the link is easier to remember.
+- Set an **expiration**, after which the link stops working.
+
+Click **Save Changes** in the **Settings** card to apply them.
+
+In the **Password** card you can set, change or remove a password. Visitors have to enter it before they can see or control the shockers. Setting or changing it disconnects everyone currently using the share link.
 
 <Accordions>
   <Accordion title="Images (click to expand)">
-    ![Pause shocker](../../static/guides/how-to-sharelinks/pauseshocker.png)
-
-    ![Paused link](../../static/guides/how-to-sharelinks/pausedlink.png)
-
+    ![Public share settings and
+    password](../../static/guides/how-to-sharelinks/public-share-edit-settings.png)
   </Accordion>
 </Accordions>
