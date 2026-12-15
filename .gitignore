@@ -29,3 +29,5 @@ next-env.d.ts
 # tool caches
 .cache/
 .claude/
+# cloudflare (cf cli)
+.cloudflare/

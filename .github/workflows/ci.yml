@@ -41,3 +41,8 @@ jobs:
 
       - name: Build
         run: pnpm run build
+
+      - name: Deploy check
+        run: pnpm exec cf deploy ./out --dry-run
+        env:
+          CF_SEND_TELEMETRY: "false"
