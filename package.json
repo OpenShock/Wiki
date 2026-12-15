@@ -19,7 +19,7 @@
     "@radix-ui/react-tabs": "^1.2.4",
     "class-variance-authority": "^0.7.1",
     "fumadocs-core": "16.20.4",
-    "fumadocs-mdx": "15.6.5",
+    "fumadocs-mdx": "16.1.2",
     "fumadocs-ui": "16.20.4",
     "hast-util-to-jsx-runtime": "^2.3.7",
     "lucide-react": "^1.91.0",
