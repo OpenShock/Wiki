@@ -1,17 +1,18 @@
 ---
 title: Share codes
-description: Generate a single-use code to grant another OpenShock user control of your shocker.
+description: Share control of your shocker with another OpenShock user, using a share code or a direct invite.
 icon: Share2
 ---
 
-<Callout type="info" title="What is a Share code?">
-  Share codes make it possible for someone with an openshock.app account to directly control your
-  shocker with their account.
+<Callout type="info" title="What is a User Share?">
+  User shares let someone with an openshock.app account control your shocker directly from their own
+  account. You can share a shocker by generating a **share code** or by **inviting** a user by their
+  username. Everything is managed on the **User Shares** page.
 </Callout>
 
 <Callout type="info" title="Share codes can only be used once!">
   You need to generate a new code every time you want to share the controls of your shocker with a
-  new person. Shares are permanent until unshared/deleted by the owner of the shocker.
+  new person. Shares are permanent until removed by the owner of the shocker.
 </Callout>
 
 ## What you need
@@ -22,19 +23,44 @@ icon: Share2
 ## Create a share code
 
 1. Go to [openshock.app](https://openshock.app/) and log in.
-2. Switch to the **Shockers** section.
-3. Open the context menu of the shocker you want a share code for _(the three dots next to the name)_.
-4. Select **Shares**.
-5. Click on the **green plus icon** to generate a new share code.
-6. Send this code to a person you trust.
+2. Select **Shockers** in the sidebar.
+3. Open the menu of the shocker you want to share _(the **⋯** button on the shocker's card)_ and select **Share**.
+4. The **New share code** dialog opens with your shocker already selected. You can add more shockers in the **Shockers** field.
+5. Choose what the other person is allowed to do: toggle **Shock**, **Vibrate**, **Sound** and **Live Control**, and set the **Max Intensity** and **Max Duration**.
+6. Click **Create Share Code**.
+7. Copy the share code or the code link and send it to a person you trust.
+
+<Callout type="info">
+  You can also create a share code from the **User Shares** page in the sidebar by clicking **New
+  Share**.
+</Callout>
 
 <Accordions>
   <Accordion title="Images (click to expand)">
-    ![Shocker context menu](../../static/guides/how-to-sharecodes/ShareCode_ContextMenuShocker.png)
+    ![Shocker menu with the Share option](../../static/guides/how-to-sharecodes/shocker-menu-share.png)
 
-    ![Create code](../../static/guides/how-to-sharecodes/ShareCode_CreateCode.png)
+    ![New share code dialog](../../static/guides/how-to-sharecodes/share-create-dialog.png)
 
-    ![Find code](../../static/guides/how-to-sharecodes/ShareCode_FindCode.png)
+    ![Generated share code](../../static/guides/how-to-sharecodes/share-code-created.png)
+
+  </Accordion>
+</Accordions>
+
+## Invite a user directly
+
+If you know the other person's OpenShock username, you can send them an invite instead of a code.
+
+1. Open the **New share code** dialog as described in [Create a share code](#create-a-share-code).
+2. Type their username into the **Enter user name** field and click the search button next to it. Their avatar appears once the user is found.
+3. Select the shockers and limits, then click **Send Share Invite**.
+
+The other person finds your invite on the **User Shares** page under the **Invites** tab, where they can accept or deny it.
+
+<Accordions>
+  <Accordion title="Images (click to expand)">
+    ![Share invite dialog](../../static/guides/how-to-sharecodes/share-invite-dialog.png)
+
+    ![Incoming invite](../../static/guides/how-to-sharecodes/share-invite-incoming.png)
 
   </Accordion>
 </Accordions>
@@ -42,107 +68,87 @@ icon: Share2
 ## Use a share code
 
 1. Go to [openshock.app](https://openshock.app/) and log in.
-2. Switch to the [Shockers shared section](https://openshock.app/shockers/shared).
-3. Click on the **green plus icon**.
-4. Type in the share code you received from someone.
+2. Select **User Shares** in the sidebar.
+3. Click **Redeem Code**.
+4. Paste the share code you received and click **Redeem**.
+
+If you received a code link instead, simply open it while logged in, and the redeem dialog opens with the code already filled in.
 
 **Now the shocker is linked to your account and you can control it.** 🎉
 
 <Accordions>
   <Accordion title="Images (click to expand)">
-    ![Find add code](../../static/guides/how-to-sharecodes/ShareCode_FindAddCode.png)
+    ![User Shares page with the Redeem Code button](../../static/guides/how-to-sharecodes/user-shares-redeem-button.png)
 
-    ![Add code](../../static/guides/how-to-sharecodes/ShareCode_AddCode.png)
-
-    ![Added](../../static/guides/how-to-sharecodes/ShareCode_Added.png)
+    ![Redeemed share code](../../static/guides/how-to-sharecodes/share-redeemed.png)
 
   </Accordion>
 </Accordions>
 
 <Callout type="success">
-  You can find all shockers you added with a share code on the same page in your account under
-  **Shockers** → [**Shared**](https://openshock.app/shockers/shared).
+  You can control all shockers that others have shared with you on the [**Shared
+  Shockers**](https://openshock.app/shockers/shared) page in the sidebar.
 </Callout>
 
-## Edit share code limits
+![Shared Shockers page](../../static/guides/how-to-sharecodes/shared-shockers.png)
 
-You can also set limits on every share code.
+## Edit share limits
+
+You can change the limits of a share at any time.
 
 <Callout type="error" title="Info">
-  For this step to work, someone has to [use your share code](#use-a-share-code) first.
+  For this step to work, someone has to [use your share code](#use-a-share-code) or accept your
+  invite first.
 </Callout>
 
 1. Go to [openshock.app](https://openshock.app/) and log in.
-2. Switch to the **Shockers** section.
-3. Open the context menu of the shocker you want to edit the code for.
-4. Select **Shares**. After someone added your share code, you should be able to see their account in the list.
-5. Open the context menu next to the person's account name.
-6. Select **Edit**.
-7. Set the max **_intensity_** and **_duration_**, and also select what kind of **_commands_** the person can send.
-8. Press **Save**. You are done. 🎉
+2. Select **User Shares** in the sidebar. The **Shares** tab lists everyone you have shared shockers with.
+3. Click on the person you want to edit. A panel opens on the right.
+4. On the **All** tab, the limits apply to every shocker you share with this person. Switch to **Per shocker** to set different limits for each shocker.
+5. Toggle which **commands** the person can send, and set the **Max Intensity** and **Max Duration**.
+6. Click **Save**. You are done. 🎉
 
 <Accordions>
   <Accordion title="Images (click to expand)">
-    ![Shocker context menu](../../static/guides/how-to-sharecodes/ShareCode_ContextMenuShocker.png)
+    ![List of user shares](../../static/guides/how-to-sharecodes/user-shares-list.png)
 
-    ![Linked list](../../static/guides/how-to-sharecodes/ShareCode_LinkedList.png)
+    ![Editing the limits for all shockers](../../static/guides/how-to-sharecodes/share-edit-all.png)
 
-    ![Shared context menu](../../static/guides/how-to-sharecodes/ShareCode_SharedContextMneu.png)
-
-    ![Edit limit](../../static/guides/how-to-sharecodes/ShareCode_EditLimit.png)
+    ![Editing the limits per shocker](../../static/guides/how-to-sharecodes/share-edit-per-shocker.png)
 
   </Accordion>
 </Accordions>
 
-## Pause/Unpause a share code
+## Pause/Unpause a share
 
-<Callout type="error" title="Info">
-  For this step to work, someone has to [use your share code](#use-a-share-code) first.
-</Callout>
+Pausing a share temporarily stops the person from using your shocker, without removing the share.
 
 1. Go to [openshock.app](https://openshock.app/) and log in.
-2. Switch to the **Shockers** section.
-3. Open the context menu of the shocker you want to pause the code for.
-4. Select **Shares**. In this list there are _pause icons_ next to the account names.
-5. Press the _pause icon_ next to the person you want to pause the shocker for. _(Press the **play icon** next to the person's name to unpause the code again.)_
+2. Select **User Shares** in the sidebar.
+3. Click the **pause button** at the end of the person's row to pause all shockers you share with them. _(Click it again to unpause.)_
+4. To pause a single shocker only, click on the person and use the pause button next to the shocker on the **Per shocker** tab.
+
+<Accordions>
+  <Accordion title="Images (click to expand)">
+    ![List of user shares](../../static/guides/how-to-sharecodes/user-shares-list.png)
+
+    ![Editing the limits per shocker](../../static/guides/how-to-sharecodes/share-edit-per-shocker.png)
+
+  </Accordion>
+</Accordions>
+
+## Unshare a shocker
+
+1. Go to [openshock.app](https://openshock.app/) and log in.
+2. Select **User Shares** in the sidebar.
+3. Click on the person you want to stop sharing with.
+4. Switch to the **Per shocker** tab.
+5. Click the **trash icon** next to the shocker you want to unshare, and confirm.
 6. You are done. 🎉
 
 <Accordions>
   <Accordion title="Images (click to expand)">
-    ![Shocker context menu](../../static/guides/how-to-sharecodes/ShareCode_ContextMenuShocker.png)
-
-    ![Linked list](../../static/guides/how-to-sharecodes/ShareCode_LinkedList.png)
-
+    ![Editing the limits per
+    shocker](../../static/guides/how-to-sharecodes/share-edit-per-shocker.png)
   </Accordion>
 </Accordions>
-
-## Unshare/Delete a share code
-
-<Callout type="error" title="Info">
-  For this step to work, someone has to [use your share code](#use-a-share-code) first.
-</Callout>
-
-1. Go to [openshock.app](https://openshock.app/) and log in.
-2. Switch to the **Shockers** section.
-3. Open the context menu of the shocker you want to unshare.
-4. Select **Shares**.
-5. Open the context menu next to the person you want to unshare.
-6. Select **Unshare**.
-7. You are done. 🎉
-
-<Accordions>
-  <Accordion title="Images (click to expand)">
-    ![Shocker context menu](../../static/guides/how-to-sharecodes/ShareCode_ContextMenuShocker.png)
-
-    ![Linked list](../../static/guides/how-to-sharecodes/ShareCode_LinkedList.png)
-
-    ![Shared context menu](../../static/guides/how-to-sharecodes/ShareCode_SharedContextMneu.png)
-
-  </Accordion>
-</Accordions>
-
-<Callout type="success">
-  You can also pause a specific share to temporarily stop the person from using this shocker. Inside
-  the share list, click the pause button in front of their account name. Do the same again to
-  un-pause it.
-</Callout>

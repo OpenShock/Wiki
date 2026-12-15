@@ -22,7 +22,7 @@ icon: Upload
 
 <Steps>
 <Step>
-### Connect your hub
+### Plug in your hub
 
 Plug your hub into your PC using a USB cable.
 
@@ -31,25 +31,49 @@ Plug your hub into your PC using a USB cable.
 <Step>
 ### Open the Flashtool
 
-Open the [Flashtool](https://openshock.app/terminal?mode=flash) and click "Select Device", then select your hub in the popup window. If your hub is not showing up, click the help button in the top right and follow the instructions to troubleshoot.
+Open the [Flashtool](https://openshock.app/terminal?mode=flash). It lives on the **Serial Terminal** page of openshock.app, in **Flash Firmware** mode. You don't need to be logged in to use it.
 
-![Connect Controller](../../static/guides/how-to-flash/Connect_Device_Flashtoolguide.png)
+If you open the **Serial Terminal** page from the sidebar instead, pick **Flash Firmware** first.
+
+![Serial Terminal mode picker](../../static/guides/how-to-flash/terminal-mode-picker.png)
 
 </Step>
 
 <Step>
-### Configure settings
+### Select your hub
 
-Ensure you have the "Stable" channel selected and the correct [board](../../hardware/boards) is selected.
+Click **Select Device**, then select your hub in the popup window. If your hub is not showing up, click **I'm having trouble, help?** for a step-by-step troubleshooter (including driver installation), or see [Troubleshooting](#troubleshooting) below.
 
-![Settings](../../static/guides/how-to-flash/settings.png)
+![Select Device button](../../static/guides/how-to-flash/flash-select-device.png)
+
+</Step>
+
+<Step>
+### Select the channel
+
+Once your hub is connected, you will see **Device connected** in green and the Flashtool will move on to **Select Channel**. Choose **Stable** (recommended) and click **Continue**.
+
+![Select Channel step](../../static/guides/how-to-flash/flash-select-channel.png)
+
+</Step>
+
+<Step>
+### Select your board
+
+Open the **Select a board...** dropdown and choose the correct [board](../../hardware/boards) from the list.
+
+Only tick **Erase before flashing** if you want to wipe everything on the hub, including its saved settings.
+
+![Select Board step](../../static/guides/how-to-flash/flash-select-board.png)
 
 </Step>
 
 <Step>
 ### Flash
 
-Press Flash and let it do its thing. Keep the window open; it will go to the configuration page when it's done.
+Press **Flash** and let it do its thing. Keep the window open; **Flash Progress** shows how far along it is, and the page switches to the hub configuration when it's done.
+
+![Flash button](../../static/guides/how-to-flash/flash-start.png)
 
 </Step>
 
@@ -58,7 +82,7 @@ Press Flash and let it do its thing. Keep the window open; it will go to the con
 
 When everything went well, your board will restart and you should be able to run through the [First Setup](../openshock/first-setup) steps to configure your hub and link it to your shocker.
 
-(Optional) If you have issues after flashing, try again with "Erase everything before flashing" enabled.
+(Optional) If you have issues after flashing, try again with **Erase before flashing** enabled in the **Select Board** step.
 
 </Step>
 </Steps>
