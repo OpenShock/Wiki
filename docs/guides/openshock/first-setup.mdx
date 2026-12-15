@@ -43,14 +43,7 @@ icon: Play
 2. If the page does **not** appear automatically:
    - Open your browser and go to `http://4.3.2.1`
    - If that doesn't work, try `http://10.10.10.10` instead
-3. In the web interface, find your router's Wi-Fi network.
-4. Press the green button next to it, enter your Wi-Fi password, and press **Submit**. _A green pop up should appear if it connected successfully._
-
-<Accordions>
-  <Accordion title="Images (click to expand)">
-    ![ESP Web GUI](../../static/guides/first-setup/ESPWebGUI.png)
-  </Accordion>
-</Accordions>
+3. In the web interface, use the guided setup for the easiest experience
 
 ### Step 3: Set the RF TX Pin (if needed)
 
@@ -64,47 +57,49 @@ icon: Play
   [boards](../../hardware/boards).
 </Callout>
 
-### Step 4: Create a hub on the website
+### Step 4: Test your shocker (optional)
+
+### Step 5: Connect to your Wi-Fi network
+1. Find your router's Wi-Fi network.
+2. Press the green button next to it and enter your Wi-Fi password. Once the hub is connected successfully it should appear at the top of the page.
+If you entered the wrong password, delete the network and try again.
+<Accordions>
+  <Accordion title="Images (click to expand)">
+    ![ESP Web GUI](../../static/guides/first-setup/ESPWebGUI.png)
+  </Accordion>
+</Accordions>
+
+### Step 6: Create a hub on the website
 
 1. **On your PC** open [openshock.app](https://openshock.app/).
 2. Create an account _(if you don't have one already)_.
-3. Navigate to **Hubs**.
-4. Click the **green plus icon** at the lower right corner to create a new hub.
-5. Give it a name:
-   - Open the context menu of the hub _(the three dots next to the newly created hub)_.
-   - Select **edit**.
-   - Type in a name _(your name, for example)_ into the name field.
-   - Press **save**.
+3. Navigate to [**Hubs**](https://openshock.app/hubs).
+4. Click the **Add Hub** button in the top right corner.
 
 <Accordions>
   <Accordion title="Images (click to expand)">
-    ![Find add button](../../static/guides/first-setup/findaddbutton3.png)
-
-    ![Find device context menu](../../static/guides/first-setup/find_device_context_menu.png)
-
-    ![Edit device](../../static/guides/first-setup/edit_device.png)
+    ![Create Hub](../../static/guides/first-setup/create_hub.png)
 
   </Accordion>
 </Accordions>
 
-### Step 5: Pair the hub
+### Step 7: Pair the hub
 
-1. Open the context menu of your hub again.
-2. Select **pair** and press **get pair code**. This will generate a new pair code.
-3. On your phone, type the code into the account linking field of the hub's web interface, then press **pair**. After you link the hub to your account, it should shut down its own Wi-Fi network.
+1. Open the context menu of your hub.
+2. Select **Pair** and press **Get Pair Code**. This will generate a new pair code.
+3. On your phone, type the code into the account linking field of the hub's web interface, then press **Pair**. After you link the hub to your account, it should shut down its own Wi-Fi network.
 
 <Accordions>
   <Accordion title="Images (click to expand)">
-    ![Find pair code](../../static/guides/first-setup/findpaircode.png)
+    ![Find pair code](../../static/guides/first-setup/pair_hub.png)
 
     ![Pair code example](../../static/guides/first-setup/paircodeexample.png)
-
   </Accordion>
 </Accordions>
 
-### Step 6: The hub is now connected!
+### Step 8: The hub is now connected!
 
-If everything went well, it should show a **green icon** next to the device name on the website.
+If everything went well, it should say **Online** next to the device name on the website.
 
 ![Check if online](../../static/guides/first-setup/checkifonline.png)
 
@@ -119,16 +114,17 @@ If everything went well, it should show a **green icon** next to the device name
 
 1. Go to [openshock.app](https://openshock.app/).
 2. Log in if you are not already.
-3. Navigate to **Shockers**.
-4. Press the **green plus icon** at the bottom right corner.
-5. Select the hub you created earlier.
-6. Give your new shocker a name.
-7. Select the **model** of shocker.
-8. Click **Create**.
+3. Navigate to [**Shockers**](https://openshock.app/shockers/own).
+4. Press the **Add Shocker** button at the top.
+5. Give your new shocker a name.
+6. You can leave RF ID as is.
+7. Select the **model** of shocker. If you're unsure, check [Shockers](../../hardware/shockers).
+8. Select the hub you created earlier.
+9. Click **Add Shocker**.
 
 <Accordions>
   <Accordion title="Images (click to expand)">
-    ![Create shocker green plus](../../static/guides/first-setup/Create_shocker_green_plus.png)
+    ![Create shocker button](../../static/guides/first-setup/create_shocker_button.png)
 
     ![Create shocker](../../static/guides/first-setup/create_shocker.png)
 
