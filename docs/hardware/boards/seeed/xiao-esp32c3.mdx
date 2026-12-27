@@ -1,0 +1,38 @@
+---
+tags:
+  - hardware
+  - board
+  - vendor:seeed
+  - chip:esp32-c3
+  - compat:full
+  - support:full
+title: Seeed Xiao ESP32C3
+description: The Seeed Xiao ESP32C3 is a compact ESP32-C3 board with an external antenna, fully compatible with OpenShock.
+icon: Cpu
+# TODO(fw-per-release): LED pin and missing default transmit pin match the firmware board definition as of 1.6.0. Recheck if it changes.
+---
+
+<Callout type="success" title="Fully compatible">
+  This product is fully compatible with OpenShock.
+</Callout>
+
+- [Official webpage](https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/)
+
+## Specifications
+
+- ESP32-C3
+- 4MB Flash
+- 400KB SRAM
+- USB Type C
+- External antenna
+
+## Pinout
+
+- No status LED is configured in the firmware
+- Only D1 (GPIO 3) and D10 (GPIO 10) can be used for the transmitter and E-Stop. The firmware rejects the other labelled pins because the ESP32-C3 reserves them for booting, USB, debugging or serial.
+
+The firmware has no default transmit pin for this board. Set the pin your 433 MHz transmitter is connected to during setup.
+
+## Flashing
+
+If the board is not detected, hold down the BOOT button while connecting it to your computer, then release it to enter bootloader mode.

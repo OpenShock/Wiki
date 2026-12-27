@@ -7,6 +7,7 @@ tags:
 title: Wemos Lolin S3
 description: The Wemos Lolin S3 is the recommended ESP32-S3 board (16 MB flash, 8 MB PSRAM) for DIY hubs.
 icon: Cpu
+# TODO(fw-per-release): LED pin and missing default transmit pin match the firmware board definition as of 1.6.0. Recheck if it changes.
 ---
 
 <Callout type="success" title="Fully compatible">
@@ -20,6 +21,12 @@ icon: Cpu
 - ESP32-S3-WROOM-1
 - 16MB Flash (Quad SPI)
 - 8MB PSRAM (Octal SPI)
+
+## Pinout
+
+- GPIO 38 for RGB (WS2812B) LED
+
+The firmware has no default transmit pin for this board. Set the pin your 433 MHz transmitter is connected to during setup.
 
 ## Media
 

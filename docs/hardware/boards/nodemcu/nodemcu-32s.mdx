@@ -1,0 +1,30 @@
+---
+tags:
+  - hardware
+  - board
+  - vendor:nodemcu
+  - chip:esp32
+  - compat:full
+  - support:community
+title: NodeMCU-32S
+description: The NodeMCU-32S is a classic ESP32 development board with 4 MB flash, fully compatible with OpenShock.
+icon: Cpu
+# TODO(fw-per-release): LED pin and missing default transmit pin match the firmware board definition as of 1.6.0. Recheck if it changes.
+---
+
+<Callout type="success" title="Fully compatible">
+  This product is fully compatible with OpenShock.
+</Callout>
+
+- [PlatformIO board reference](https://docs.platformio.org/en/stable/boards/espressif32/nodemcu-32s.html)
+
+## Specifications
+
+- ESP32
+- 4MB Flash
+
+## Pinout
+
+- GPIO 2 for Status LED
+
+The firmware has no default transmit pin for this board. Set the pin your 433 MHz transmitter is connected to during setup.

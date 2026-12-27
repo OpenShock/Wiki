@@ -1,0 +1,35 @@
+---
+tags:
+  - hardware
+  - board
+  - vendor:wemos
+  - chip:esp32-c3
+  - compat:in-progress
+  - support:community
+title: Wemos Lolin C3 Mini
+description: The Wemos Lolin C3 Mini is a compact ESP32-C3 board with 4 MB flash. Needs non-stable OpenShock firmware.
+icon: Cpu
+# TODO(fw-next-stable): when stable firmware ships the Lolin C3 Mini, drop the non-stable callout, description text and compat:in-progress tag, and update the row in boards/index.md.
+---
+
+<Callout type="info" title="Needs non-stable firmware">
+  This board is not supported by the stable firmware yet and still needs testing on real hardware.
+  To try it early, [build the `develop` firmware yourself](/dev/contributing/compile-firmware) with
+  the board name `Wemos-Lolin-C3-Mini`.
+</Callout>
+
+- [Official webpage](https://www.wemos.cc/en/latest/c3/c3_mini.html)
+
+## Specifications
+
+- ESP32-C3FH4
+- 4MB Flash
+- USB Type C (native USB)
+
+## Pinout
+
+- GPIO 3 is the default pin for transmitting
+- GPIO 7 for RGB (WS2812B) LED
+- No default E-Stop pin. Use GPIO 0, 1 or 10, as the firmware reserves most other pins on the ESP32-C3
+
+Only **v2.1.0** of this board is supported. The discontinued v1.0.0 is not.

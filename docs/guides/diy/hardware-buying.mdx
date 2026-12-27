@@ -2,6 +2,7 @@
 title: DIY Hardware
 description: "Recommended parts for building your own OpenShock hub: ESP32 board, transmitter and shockers."
 icon: ShoppingCart
+# TODO(fw-per-release): 'only needs 4MB of flash' was checked against the 1.6.0 partition layout.
 ---
 
 <Callout type="success" title="pre-built options available">
@@ -21,7 +22,9 @@ a much more *wiki-style* information base, head to the [Hardware](../../hardware
 </Callout>
 ### ESP32-S3
 
-We recommend the `ESP32-S3` chip, specifically the `N16R8` variant for its 16 MiB of flash. The [Wemos Lolin S3](../../hardware/boards/wemos/lolin-s3) board satisfies all these criteria.
+We recommend an `ESP32-S3` board, such as the [Wemos Lolin S3](../../hardware/boards/wemos/lolin-s3).
+
+If you can, get the `N16R8` variant (16MB flash, 8MB PSRAM), which the Lolin S3 uses. Current firmware only needs 4MB of flash, but the extra room makes your hub more futureproof.
 
 Requirements for the ESP are:
 

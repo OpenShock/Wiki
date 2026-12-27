@@ -3,10 +3,11 @@ tags:
   - hardware
   - board
   - vendor:seeed
-  - chip:esp32s3
+  - chip:esp32-s3
 title: Seeed Xiao ESP32S3
 description: The Seeed Xiao ESP32S3 is a compact ESP32-S3 board with a detachable antenna, fully compatible with OpenShock.
 icon: Cpu
+# TODO(fw-per-release): LED pin and missing default transmit pin match the firmware board definition as of 1.6.0. Recheck if it changes.
 ---
 
 <Callout type="success" title="Fully compatible">
@@ -17,7 +18,7 @@ exhaustive description.
 
 ## Specifications
 
-- ESP32-S
+- ESP32-S3R8
 - 8MiB Flash
 - 8MiB PSRAM
 - Detachable antenna
@@ -28,6 +29,12 @@ exhaustive description.
   documentation](https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/#hardware-overview) to
   find the correlations between the printed labels and the actual GPIO numbers.
 </Callout>
+## Pinout
+
+- GPIO 21 for Status LED
+
+The firmware has no default transmit pin for this board. Set the pin your 433 MHz transmitter is connected to during setup.
+
 ## Flashing
 
 <Callout type="warn" title="Extra steps required">

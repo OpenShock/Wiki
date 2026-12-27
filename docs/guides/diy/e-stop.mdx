@@ -1,32 +1,39 @@
 ---
 title: E-Stop
-description: Add an emergency-stop button to a DIY hub with a simple pull-up or pull-down circuit.
+description: Add an emergency-stop button to a DIY hub by wiring a button between a GPIO pin and ground.
 icon: OctagonX
+# TODO(fw-next-stable): update 'Latching switches' and the 1.6.0 Guided Setup and Advanced Setup steps once stable firmware has 'estop latching'.
+# TODO(fw-per-release): active-low wiring with internal pull-up and the 5 second reset were checked against 1.6.0 and develop.
 ---
 
 <Callout type="info">This guide mainly focuses on adding an E-Stop to a DIY Hub.</Callout>
 
 ## What you need
 
-- A Button or mommentary switch
-- a resistor (anything between 10k to 200k will work well)
+- A normally-open button or momentary switch (it only connects while pressed)
+- A 10k resistor (optional, used as an external pull-up)
 - Soldering station
 - Hookup wire (optional, depending on whether the pins line up)
 
 ## Figuring out the pins
 
-You will need to connect the button and resistor in a pullup or pulldown configuration to one of the ESP32's IO pins.
+Connect the button between one of the ESP32's IO pins and ground (GND). The firmware treats the E-Stop as pressed when the pin is pulled **low**.
 
-Either pullup or pulldown will work use which ever is easier for your board.
+The firmware turns on the ESP32's internal pull-up, so a resistor is not strictly required. For a stronger pull-up, which helps with long wires or electrical noise, add a 10k resistor between the IO pin and 3.3V as shown below.
 
-![Image "Image"](../../static/diy/pullupexample.png)
-![Image "Image"](../../static/diy/pulldownexample.png)
+![E-Stop button between GPIO 10 and ground, with a 10k pull-up resistor to 3.3V](../../static/diy/pullupexample.png)
+
+<Callout type="error" title="Do not use pull-down wiring">
+  Earlier versions of this guide said a button to 3.3V with a pull-down resistor would also work. It
+  does not. Depending on the resistor, the hub may be stuck in E-Stop, or **pressing the button may
+  do nothing**. If you wired your hub that way, rewire it as shown above.
+</Callout>
 
 _Most_ of the GPIO pins on any given ESP32 board should work for E-Stop, however some pins are reserved for special usage and will return an error if you attempt to use them during setup. If you run into that error, adjust your setup to use a different pin with a higher number.
 
 Note down which GPIO pins you soldered to, as you will need to enter them during setup in a later step.
 
-For example, if you bought a [Wemos Lolin S3](../../hardware/boards/wemos/lolin-s3) , simply connect the 3.3V to one of the switch legs, Connect the resistor and a short wire to the other switch Leg, Connect the wire to Pin 10, Lastly connect the resistor to the Ground pin.
+For example, if you bought a [Wemos Lolin S3](../../hardware/boards/wemos/lolin-s3) , connect one switch leg to a Ground pin and the other switch leg to Pin 10. If you use the resistor, connect it between Pin 10 and 3.3V.
 
 Best effort list of web serial terminals available for your convenience:
 
@@ -36,11 +43,22 @@ Best effort list of web serial terminals available for your convenience:
 - [https://webserialterminal.com/](https://webserialterminal.com/)
 
 <Callout type="warn" title="Don't forget to enter these during setup!">
-Using A serial Console `estop enabled true` to enable the E-Stop function, Not doing so will mean the E-Stop will not work when pressed!
+In a serial console, run these in order:
 
-You can change E-Stop pin with `estop pin #` where `#` is your pin number.
+1. `estop pin #` to set the E-Stop pin, where `#` is your pin number.
+2. `estop enabled true` to enable the E-Stop.
+
+The E-Stop does **not** work until it is enabled. On firmware 1.6.0, **Guided Setup** only sets the pin. To enable the E-Stop without a serial console, use the **EStop Enabled** checkbox in **Advanced Setup**.
+
+**Test it before use.** Press the E-Stop and check that the hub rejects commands.
 
 **That's it.**  
-You can press the E-Stop to Stop all Shock, Viberations, and Beeps. 🎉
+You can press the E-Stop to stop all shocks, vibrations, and beeps. 🎉
 
 </Callout>
+
+## Latching switches
+
+Use a momentary button with the stable firmware. It has no setting for latching switches, such as twist-to-release mushroom buttons.
+
+Latching switches need non-stable firmware (`develop` branch), where you turn on support with `estop latching true`. The wiring is the same: the switch must connect the pin to ground while it is engaged. On that firmware, the E-Stop can only be set up over serial, not in the captive portal.

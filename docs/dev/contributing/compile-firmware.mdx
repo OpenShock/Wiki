@@ -1,26 +1,64 @@
 ---
 title: Compiling Firmware
-description: Build and flash OpenShock firmware from source using VSCode and PlatformIO.
+description: Build and flash OpenShock firmware from source using ESP-IDF, or PlatformIO for 1.6.0.
 icon: Terminal
+# TODO(fw-next-stable): 'Building 1.6.0' (PlatformIO) can go once stable firmware is built with ESP-IDF.
 ---
 
-<Callout type="info" title="Still brewing!">
-  This article heavily under development; expect frequent changes.
-</Callout>
+The `develop` branch is built with ESP-IDF. Version 1.6.0 is built with PlatformIO, see [Building 1.6.0](#building-160).
+
+The [firmware developer guide](https://github.com/OpenShock/Firmware/blob/develop/docs/DEVELOPING.md) is the full reference for `develop`, including VS Code and CLion setup, tests and troubleshooting.
+
 ## Requirements
 
 - [Git](https://git-scm.com/downloads)
-- [VSCode](https://visualstudio.microsoft.com/#vscode-section)
-- [PlatformIO IDE](https://platformio.org/install/ide?install=vscode)
+- [ESP-IDF](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/get-started/index.html) v6.1, installed with the Espressif installer (EIM)
+- Python 3.13
+- Node.js 26 and pnpm 12, for the captive portal frontend
 
-Clone [OpenShock/Firmware](https://github.com/OpenShock/Firmware) to a folder on your PC.
+## Get the source
 
+Clone [OpenShock/Firmware](https://github.com/OpenShock/Firmware) with its submodules. The build fails without them.
+
+```sh
+git clone --recurse-submodules https://github.com/OpenShock/Firmware.git
+cd Firmware
 ```
-git clone https://github.com/OpenShock/Firmware.git
+
+## Install the Python dependencies
+
+Use a virtual environment of your own, not the one that comes with ESP-IDF.
+
+```sh
+python -m venv .venv
+. .venv/bin/activate              # Windows: .venv\Scripts\activate
+pip install --require-hashes -r requirements.txt
 ```
 
-Open the folder you just downloaded with VSCode. Allow time for PlatformIO to initialize the IDE. Once it has completed, pick the project environment based on the board you would like to compile for under the new PlatformIO icon.
+## Build and flash
+
+Run these from the virtual environment. On Windows, use PowerShell or cmd, not Git Bash.
+
+```sh
+python scripts/build.py OpenShock-Core-V2                    # build
+python scripts/build.py OpenShock-Core-V2 flash -p COM4      # build and flash
+python scripts/build.py OpenShock-Core-V2 monitor -p COM4    # serial monitor
+```
+
+Replace `OpenShock-Core-V2` with your board and `COM4` with your serial port. Board names are the file names in the [`boards`](https://github.com/OpenShock/Firmware/tree/develop/boards) folder, without `.defaults`.
+
+If flashing does not start, you may need to [start the bootloader manually](/guides/openshock/how-to-flash-your-board#manually-start-bootloader).
+
+## Building 1.6.0
+
+You need [VSCode](https://visualstudio.microsoft.com/#vscode-section) and the [PlatformIO IDE](https://platformio.org/install/ide?install=vscode) extension.
+
+```sh
+git clone --branch 1.6.0 https://github.com/OpenShock/Firmware.git
+```
+
+Open the folder in VSCode and wait for PlatformIO to initialize. Then pick the project environment for your board under the PlatformIO icon.
 
 ![An image showing where to find the icon for 'Pick project environment'](../../static/diy/software/compiling/platformio.png)
 
-First, run the `PlatformIO > Project Tasks > General > Upload` task, then run `Platform > Upload Filesystem Image`. These tasks auto-build the latest changes and then upload the code to a connected micro-controller. This may require pressing the reset button on your micro-controller, refer to the documentation for your specific board for more information.
+First, run the `PlatformIO > Project Tasks > General > Upload` task, then run `Platform > Upload Filesystem Image`. These tasks build the code and upload it to the connected board. You may need to press the reset button on your board afterwards.
