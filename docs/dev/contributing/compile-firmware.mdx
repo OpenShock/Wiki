@@ -18,10 +18,10 @@ The [firmware developer guide](https://github.com/OpenShock/Firmware/blob/develo
 
 ## Get the source
 
-Clone [OpenShock/Firmware](https://github.com/OpenShock/Firmware) with its submodules. The build fails without them.
+Clone [OpenShock/Firmware](https://github.com/OpenShock/Firmware) with its submodules. The build fails without them. One submodule uses an SSH address, so this command makes Git use HTTPS instead. That way you don't need an SSH key on GitHub.
 
 ```sh
-git clone --recurse-submodules https://github.com/OpenShock/Firmware.git
+git -c url.https://github.com/.insteadOf=git@github.com: clone --recurse-submodules https://github.com/OpenShock/Firmware.git
 cd Firmware
 ```
 
@@ -31,7 +31,23 @@ Use a virtual environment of your own, not the one that comes with ESP-IDF.
 
 ```sh
 python -m venv .venv
-. .venv/bin/activate              # Windows: .venv\Scripts\activate
+```
+
+Activate it on Linux or macOS:
+
+```sh
+. .venv/bin/activate
+```
+
+Or on Windows, in PowerShell or cmd:
+
+```bat
+.venv\Scripts\activate
+```
+
+Then install the dependencies:
+
+```sh
 pip install --require-hashes -r requirements.txt
 ```
 
@@ -51,10 +67,12 @@ If flashing does not start, you may need to [start the bootloader manually](/gui
 
 ## Building 1.6.0
 
-You need [VSCode](https://visualstudio.microsoft.com/#vscode-section) and the [PlatformIO IDE](https://platformio.org/install/ide?install=vscode) extension.
+You need [VSCode](https://visualstudio.microsoft.com/#vscode-section) and the [PlatformIO IDE](https://platformio.org/install/ide?install=vscode) extension, plus Node.js 26 and pnpm 11 for the captive portal frontend.
+
+Clone with submodules here too. Without them the frontend cannot be built, and the hub's setup page may be missing after flashing.
 
 ```sh
-git clone --branch 1.6.0 https://github.com/OpenShock/Firmware.git
+git -c url.https://github.com/.insteadOf=git@github.com: clone --recurse-submodules --branch 1.6.0 https://github.com/OpenShock/Firmware.git
 ```
 
 Open the folder in VSCode and wait for PlatformIO to initialize. Then pick the project environment for your board under the PlatformIO icon.
