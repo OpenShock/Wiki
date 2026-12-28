@@ -28,15 +28,15 @@ You only need the **WL102** (transmitter). The WL101 or RX470 board often sold i
 
 ### Wiring
 
-| Pin              | Connect to          |
-| ---------------- | ------------------- |
-| +                | 3.3V                |
-| -                | GND                 |
-| DAT              | Your RF TX GPIO pin |
-| EN               | 3.3V                |
-| Antenna (corner) | Antenna             |
+| Pin              | Connect to                 |
+| ---------------- | -------------------------- |
+| +                | 3.3V                       |
+| -                | GND                        |
+| DAT              | Your RF TX GPIO pin        |
+| EN               | 3.3V, or leave unconnected |
+| Antenna (corner) | Antenna                    |
 
-EN turns the module on when it is high, and puts it to sleep when it is low.
+EN is already connected to the power supply on this module, so it cannot be used to put the module to sleep. Do not connect it to GND or a GPIO pin.
 
 The module needs an antenna: use the one that came with it, or solder on a straight piece of wire about 17 cm long.
 
