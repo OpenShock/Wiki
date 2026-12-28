@@ -1,0 +1,56 @@
+---
+tags:
+  - hardware
+  - transmitter
+  - vendor:m5stack
+title: M5Stack Unit RF433T
+description: M5Stack Unit RF433T (SYN115) 433 MHz transmitter module. Power it from 3.3V, not 5V.
+icon: Radio
+---
+
+<Callout type="warn" title="Use 3.3V, not 5V">
+  Connect the red wire to a **3.3V** pin on your ESP32, even though the module and its documentation
+  label it 5V. The red wire powers the SYN115 transmitter chip directly, with no voltage regulator
+  in between, and the chip is only rated to operate from 1.8V to 3.6V.
+</Callout>
+
+<Callout type="info" title="Untested">
+  Based on its datasheet, this module should work with OpenShock, but we have not tested it.
+</Callout>
+
+### Where to buy
+
+- [M5Stack Store](https://shop.m5stack.com/products/rf-unit-433mhz-transmitter-syn115)
+- [DigiKey](https://www.digikey.com/en/products/detail/m5stack-technology-co-ltd/U114/14318862) (US)
+- [Mouser](https://www.mouser.com/ProductDetail/M5Stack/U114?qs=QNEnbhJQKvY72yq7k%2B0vWA%3D%3D) (US)
+- [RobotShop](https://www.robotshop.com/products/m5stack-rf-unit-433-mhz-transmitter-syn115)
+- [eBay search](https://www.ebay.com/sch/i.html?_nkw=M5Stack+RF433T)
+
+Make sure to get the **RF433T** (transmitter), not the RF433R (receiver).
+
+### Wiring
+
+| Wire   | Label on module | Connect to          |
+| ------ | --------------- | ------------------- |
+| Black  | GND             | GND                 |
+| Red    | 5V              | **3.3V**            |
+| Yellow | OUT             | Your RF TX GPIO pin |
+| White  | Not used        | Leave disconnected  |
+
+### Specifications
+
+- 433.92 MHz, ASK
+- SYN115 transmitter chip
+- Built-in antenna
+- HY2.0-4P (Grove) connector, 20 cm cable included
+
+### Documentation
+
+- [M5Stack Unit RF433T](https://docs.m5stack.com/en/unit/Unit_RF433T)
+
+### Media
+
+![M5Stack Unit RF433T front](../../../static/transmitters/m5stack-rf433t-front.webp)
+![M5Stack Unit RF433T back](../../../static/transmitters/m5stack-rf433t.webp)
+![M5Stack Unit RF433T in its case with the included cable](../../../static/transmitters/m5stack-rf433t-cable.webp)
+![M5Stack Unit RF433T next to a US quarter](../../../static/transmitters/m5stack-rf433t-size.webp)

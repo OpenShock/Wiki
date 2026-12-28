@@ -1,0 +1,52 @@
+---
+tags:
+  - hardware
+  - transmitter
+  - vendor:lcx
+title: H34S-433M
+description: H34S-433M 433 MHz transmitter module, tested to work with OpenShock hubs.
+icon: Radio
+---
+
+This is the same transmitter module that the [Open Smart](/hardware/transmitter/china/open-smart) uses internally, but without the antenna built into the Open Smart board. You need to add your own antenna.
+
+### Where to buy
+
+- [AliExpress search](https://www.aliexpress.com/w/wholesale-h34s-433mhz.html)
+- [eBay search](https://www.ebay.com/sch/i.html?_nkw=H34S+433MHz)
+- [Alibaba search](https://www.alibaba.com/trade/search?SearchText=H34S+433MHz)
+
+Listings may be named "H34S-433M", "H34S-433" or just "H34S".
+
+If a text search does not find it, try the image search on AliExpress, Alibaba or other marketplaces with one of the [photos below](#media).
+
+Make sure to get the **433 MHz** version (H34S-433M). The H34S is also sold in a 315 MHz version, which will not work.
+
+### Wiring
+
+The pins are labeled on the back of the module.
+
+| Pin | Connect to          |
+| --- | ------------------- |
+| DAT | Your RF TX GPIO pin |
+| VCC | 3.3V                |
+| GND | GND                 |
+| ANT | Antenna             |
+
+The module needs an antenna: use a 433 MHz antenna, or solder on a straight piece of wire about 17 cm long.
+
+### Specifications
+
+- 433.92 MHz, ASK / OOK
+- 2V to 12V supply. Use 3.3V with an ESP32.
+- About 15 dBm output power at 3V
+
+### Documentation
+
+- [H34S-433M specifications (JLCPCB)](https://jlcpcb.com/partdetail/LCX_Shenzhen_LCHSTAR_Elec-H34S433M/C89460)
+
+### Media
+
+![H34S-433M front](../../../static/transmitters/h34s-433m-front.webp)
+![H34S-433M back](../../../static/transmitters/h34s-433m-back.webp)
+![H34S-433M on a centimeter grid](../../../static/transmitters/h34s-433m-size.webp)
