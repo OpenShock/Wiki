@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "vendor": "Fjord Labs",
+  "country": "NO",
+  "shipsTo": [
+    "NO",
+    "SE",
+    "DE",
+    "NL"
+  ],
+  "paused": false,
+  "products": [
+    {
+      "id": "starter",
+      "category": "kit",
+      "product": "Core starter kit",
+      "contents": "1 Core V2 hub + 1 CaiXianlin shocker",
+      "price": 79,
+      "stock": 8,
+      "availability": "stock",
+      "method": "Shopify",
+      "url": "https://example.org/products/starter"
+    },
+    {
+      "id": "core",
+      "category": "hub",
+      "product": "Core V2 hub",
+      "contents": "Assembled · Enclosure and USB cable",
+      "price": 45,
+      "stock": 2,
+      "availability": "stock",
+      "method": "Shopify",
+      "url": "https://example.org/products/core"
+    },
+    {
+      "id": "single",
+      "category": "device",
+      "product": "CaiXianlin single",
+      "contents": "1 shocker · No hub included",
+      "price": 34,
+      "stock": 0,
+      "availability": "stock",
+      "method": "Shopify",
+      "url": "https://example.org/products/single"
+    }
+  ]
+}

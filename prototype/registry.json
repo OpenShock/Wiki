@@ -1,0 +1,26 @@
+[
+  {
+    "name": "Fjord Labs",
+    "file": "vendor-template/catalog.json"
+  },
+  {
+    "name": "Orbit Works",
+    "file": "samples/orbit-works.json"
+  },
+  {
+    "name": "Pulse Studio",
+    "file": "samples/pulse-studio.json"
+  },
+  {
+    "name": "Maple Circuit",
+    "file": "samples/maple-circuit.json"
+  },
+  {
+    "name": "South Loop",
+    "file": "samples/south-loop.json"
+  },
+  {
+    "name": "Serra Lab",
+    "file": "samples/serra-lab.json"
+  }
+]

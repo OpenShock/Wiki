@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "vendor": "Serra Lab",
+  "country": "BR",
+  "shipsTo": [
+    "BR"
+  ],
+  "paused": false,
+  "products": [
+    {
+      "id": "kit",
+      "category": "kit",
+      "product": "Starter kit by request",
+      "contents": "1 assembled hub + 1 CaiXianlin shocker",
+      "price": null,
+      "method": "Inquiry",
+      "stock": 0,
+      "availability": "custom",
+      "url": "https://example.org/kit"
+    }
+  ]
+}

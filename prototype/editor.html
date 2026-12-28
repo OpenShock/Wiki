@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Catalog editor · OpenShock</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      .wrap {
+        max-width: 980px;
+      }
+      header a {
+        text-decoration: none;
+      }
+      h1 {
+        font-size: 40px;
+      }
+      .sheet {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+        margin: 16px 0 25px;
+      }
+      .span {
+        grid-column: 1/-1;
+      }
+      label {
+        display: block;
+        min-width: 0;
+      }
+      input:not([type="checkbox"]),
+      select {
+        display: block;
+        vertical-align: initial;
+        width: 100%;
+        height: 42px;
+        background: #101015;
+        color: white;
+        border: 1px solid #41414d;
+        padding: 8px;
+        border-radius: 8px;
+        margin-top: 4px;
+      }
+      input:disabled {
+        opacity: 0.45;
+      }
+      article {
+        margin: 12px 0;
+      }
+      article .sheet {
+        margin: 0;
+      }
+      .row {
+        flex-wrap: wrap;
+      }
+      .action {
+        width: auto;
+      }
+      details {
+        margin: 25px 0;
+      }
+      summary {
+        cursor: pointer;
+      }
+      #feedback {
+        color: #ff91ab;
+        overflow-wrap: anywhere;
+      }
+      .bottom {
+        position: sticky;
+        bottom: 0;
+        padding: 14px 0;
+        background: #101015f5;
+        border-top: 1px solid var(--line);
+        margin-top: 22px;
+      }
+      #feedback:empty {
+        display: none;
+      }
+      @media (max-width: 600px) {
+        .sheet {
+          grid-template-columns: 1fr;
+        }
+        article {
+          padding: 15px;
+        }
+        h1 {
+          font-size: 31px;
+        }
+        button {
+          font-size: 14px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <a href="index.html">← Hardware finder</a><button id="open">Open catalog.json</button
+        ><input type="file" accept=".json" id="file" hidden />
+      </header>
+      <main>
+        <div class="kicker">OpenShock · Seller tools</div>
+        <h1>Catalog editor</h1>
+        <p>
+          Start with the example or open your own file. Edits stay in this tab until you download
+          them. No sign-in required.
+        </p>
+        <details class="box">
+          <summary>How to publish with GitHub</summary>
+          <ol>
+            <li>
+              Create a public repository with the files from <b>vendor-template</b> at its root. Use
+              the main branch.
+            </li>
+            <li>
+              Edit your public information below. Use a public HTTPS listing or contact page. Never
+              put credentials or customer data in the catalog.
+            </li>
+            <li>
+              Download <b>catalog.json</b> and upload it to the root of your repository. Commit the
+              change.
+            </li>
+            <li>
+              Share your GitHub owner/repository name with the catalog operator once. Keep the
+              registered seller name unchanged. Replace the file whenever your stock changes.
+            </li>
+          </ol>
+          <p>
+            Try your download locally with “Preview catalog file” in the hardware finder footer.
+            This editor cannot publish or modify a repository.
+          </p>
+        </details>
+        <details class="box">
+          <summary>Load from public GitHub</summary>
+          <label>Owner/repository<input id="repo" placeholder="owner/openshock-store" /></label>
+          <button id="load">Load catalog.json</button>
+          <p id="result" role="status">
+            Reads main/catalog.json directly from GitHub. Loading replaces your current edits.
+          </p>
+        </details>
+        <div class="box sheet">
+          <label>Seller name<input id="seller" maxlength="120" /></label
+          ><label>Ships from · country code<input id="from" maxlength="2" /></label>
+          <label class="span">Ships to · comma-separated country codes<input id="ships" /></label>
+          <label class="span"
+            ><input id="paused" type="checkbox" /> Pause sales for all products</label
+          >
+        </div>
+        <div class="row">
+          <h2>Products</h2>
+          <button id="new">＋ Add product</button>
+        </div>
+        <p>Stock of zero means sold out. Use “Made to order” for custom work.</p>
+        <section id="items"></section>
+        <div class="bottom">
+          <p role="alert" id="feedback"></p>
+          <div class="row">
+            <button id="view">Inspect JSON</button
+            ><button class="action" id="download">Download catalog.json ↓</button>
+          </div>
+        </div>
+      </main>
+      <dialog>
+        <div class="row">
+          <h2>Catalog preview</h2>
+          <button onclick="this.closest('dialog').close()">Close</button>
+        </div>
+        <textarea aria-label="JSON" readonly rows="17"></textarea>
+      </dialog>
+    </div>
+    <script src="vendor-template/validate.cjs"></script>
+    <script src="examples.js"></script>
+    <script>
+      const $ = (id) => document.getElementById(id);
+      function add(p = {}) {
+        const card = document.createElement("article");
+        card.innerHTML = `<div class="row"><b>Product details</b><button>Remove</button></div><div class="sheet">
+ <label>Product name<input name="product"></label><label>Stable product ID<input name="id" placeholder="core-v2"></label>
+ <label class="span">What's included<input name="contents"></label>
+ <label>Category<select name="category"><option value="kit">Starter kit</option><option value="hub">Hub</option><option value="device">Shocker</option><option value="extra">Accessory</option></select></label>
+ <label>Order method<select name="method"><option>Store</option><option>Shopify</option><option>Stripe</option><option>Etsy</option><option>Inquiry</option></select></label>
+ <label class="span">Store or contact URL<input name="url" type="url" placeholder="https://…"></label>
+ <label>Price in EUR<input name="price" type="number" step=".01" min=".01"></label>
+ <label>Availability<select name="availability"><option value="stock">Use stock count</option><option value="custom">Made to order</option><option value="preorder">Preorder</option><option value="unknown">Unknown</option></select></label>
+ <label>Stock count<input name="stock" type="number" value="0" min="0"></label></div>`;
+        $("items").append(card);
+        const fields = Object.fromEntries(
+          [...card.querySelectorAll("[name]")].map((f) => [f.name, f]),
+        );
+        for (const [name, field] of Object.entries(fields))
+          if (p[name] != null) field.value = p[name];
+        const update = () => {
+          fields.price.disabled = fields.method.value === "Inquiry";
+          fields.stock.disabled = fields.availability.value !== "stock";
+        };
+        fields.method.onchange = fields.availability.onchange = update;
+        update();
+        card.querySelector("button").onclick = () => card.remove();
+        return fields.product;
+      }
+      function show(c) {
+        validateCatalog(c);
+        $("seller").value = c.vendor;
+        $("from").value = c.country;
+        $("ships").value = c.shipsTo.join(", ");
+        $("paused").checked = c.paused;
+        $("items").replaceChildren();
+        c.products.forEach(add);
+        $("feedback").textContent = "";
+      }
+      function read() {
+        const products = [...document.querySelectorAll("article")].map((card) => {
+          const p = Object.fromEntries(
+            [...card.querySelectorAll("[name]")].map((f) => [
+              f.name,
+              f.type === "number" ? f.valueAsNumber : f.value.trim(),
+            ]),
+          );
+          if (p.method === "Inquiry") p.price = null;
+          if (p.availability !== "stock" && !Number.isInteger(p.stock)) p.stock = 0;
+          return p;
+        });
+        return validateCatalog({
+          version: 1,
+          vendor: $("seller").value.trim(),
+          country: $("from").value.trim().toUpperCase(),
+          shipsTo: [
+            ...new Set(
+              $("ships")
+                .value.toUpperCase()
+                .split(/[,\s]+/)
+                .filter(Boolean),
+            ),
+          ],
+          paused: $("paused").checked,
+          products,
+        });
+      }
+      function output(download) {
+        try {
+          const json = JSON.stringify(read(), null, 2) + "\n";
+          $("feedback").textContent = "";
+          if (!download) {
+            document.querySelector("textarea").value = json;
+            document.querySelector("dialog").showModal();
+            return;
+          }
+          const a = document.createElement("a");
+          a.href = URL.createObjectURL(new Blob([json], { type: "application/json" }));
+          a.download = "catalog.json";
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+          $("feedback").textContent =
+            "Upload the downloaded file to your repository to publish your changes.";
+        } catch (e) {
+          $("feedback").textContent = e.message;
+        }
+      }
+      $("new").onclick = () => add().focus();
+      $("open").onclick = () => $("file").click();
+      $("file").onchange = async (e) => {
+        try {
+          const f = e.target.files[0];
+          if (f) show(JSON.parse(await f.text()));
+        } catch (err) {
+          $("feedback").textContent = err.message;
+        } finally {
+          e.target.value = "";
+        }
+      };
+      $("download").onclick = () => output(true);
+      $("view").onclick = () => output(false);
+      $("load").onclick = async () => {
+        const repo = $("repo").value.trim();
+        if (!/^[a-zA-Z0-9-]+[/][a-zA-Z0-9_-][a-zA-Z0-9_.-]*$/.test(repo)) {
+          $("result").textContent =
+            "Enter a public GitHub repository, for example owner/openshock-store.";
+          return;
+        }
+        $("load").disabled = true;
+        $("result").textContent = "Loading…";
+        try {
+          const r = await fetch(
+            "https://raw.githubusercontent.com/" + repo + "/main/catalog.json",
+            {
+              credentials: "omit",
+              referrerPolicy: "no-referrer",
+              redirect: "error",
+              signal: AbortSignal.timeout(10000),
+            },
+          );
+          if (!r.ok)
+            throw Error(
+              "GitHub returned " + r.status + ". Check that catalog.json exists on main.",
+            );
+          show(await r.json());
+          $("result").textContent =
+            "Loaded " + repo + ". Download your edits and commit the file on GitHub.";
+        } catch (e) {
+          $("result").textContent = e.message;
+        } finally {
+          $("load").disabled = false;
+        }
+      };
+      show(examples[0]);
+    </script>
+  </body>
+</html>

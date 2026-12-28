@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "vendor": "Maple Circuit",
+  "country": "CA",
+  "shipsTo": [
+    "CA",
+    "US"
+  ],
+  "paused": false,
+  "products": [
+    {
+      "id": "hub",
+      "category": "hub",
+      "product": "Compact hub",
+      "contents": "Assembled · Custom PCB and case",
+      "price": 46,
+      "method": "Etsy",
+      "stock": 6,
+      "availability": "stock",
+      "url": "https://example.org/hub"
+    },
+    {
+      "id": "extra",
+      "category": "extra",
+      "product": "Printed case",
+      "contents": "For the compact hub only",
+      "price": 12,
+      "method": "Etsy",
+      "stock": 6,
+      "availability": "stock",
+      "url": "https://example.org/extra"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "vendor": "Orbit Works",
+  "country": "NL",
+  "shipsTo": [
+    "NO",
+    "SE",
+    "DE",
+    "NL",
+    "FR",
+    "GB",
+    "US",
+    "CA"
+  ],
+  "paused": false,
+  "products": [
+    {
+      "id": "kit",
+      "category": "kit",
+      "product": "Core duo kit",
+      "contents": "1 Core V2 hub + 2 CaiXianlin shockers",
+      "price": 109,
+      "method": "Stripe",
+      "stock": 6,
+      "availability": "stock",
+      "url": "https://example.org/kit"
+    },
+    {
+      "id": "hub",
+      "category": "hub",
+      "product": "Core V2 hub",
+      "contents": "Assembled · Includes enclosure",
+      "price": 39,
+      "method": "Stripe",
+      "stock": 6,
+      "availability": "stock",
+      "url": "https://example.org/hub"
+    },
+    {
+      "id": "device",
+      "category": "device",
+      "product": "CaiXianlin pair",
+      "contents": "2 shockers · No hub included",
+      "price": 62,
+      "method": "Stripe",
+      "stock": 6,
+      "availability": "stock",
+      "url": "https://example.org/device"
+    },
+    {
+      "id": "extra",
+      "category": "extra",
+      "product": "Core V2 shell",
+      "contents": "Snap-fit case · Black",
+      "price": 14,
+      "method": "Stripe",
+      "stock": 6,
+      "availability": "stock",
+      "url": "https://example.org/extra"
+    }
+  ]
+}

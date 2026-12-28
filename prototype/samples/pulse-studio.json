@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "vendor": "Pulse Studio",
+  "country": "DE",
+  "shipsTo": [
+    "NO",
+    "SE",
+    "DE",
+    "NL",
+    "FR",
+    "GB"
+  ],
+  "paused": false,
+  "products": [
+    {
+      "id": "kit",
+      "category": "kit",
+      "product": "Custom starter kit",
+      "contents": "1 custom hub + 1 CaiXianlin shocker",
+      "price": null,
+      "method": "Inquiry",
+      "stock": 0,
+      "availability": "custom",
+      "url": "https://example.org/kit"
+    },
+    {
+      "id": "extra",
+      "category": "extra",
+      "product": "Custom enclosure",
+      "contents": "Made to fit your Core V2",
+      "price": null,
+      "method": "Inquiry",
+      "stock": 0,
+      "availability": "custom",
+      "url": "https://example.org/extra"
+    }
+  ]
+}

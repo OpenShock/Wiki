@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Hardware finder · OpenShock</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <div class="flex">
+          <img src="logo.png" alt="OpenShock" /><span class="tag">Prototype</span>
+        </div>
+        <div class="flex"><button id="help">How it works &nbsp; ⓘ</button></div>
+      </header>
+      <main>
+        <section class="hero">
+          <img src="hub.webp" alt="OpenShock Core hub" />
+          <div class="kicker">Community hardware</div>
+          <h1>Find your setup</h1>
+          <p>
+            Compare independent sellers who ship to you. Choose your hardware here and check out
+            with the seller.
+          </p>
+        </section>
+        <div class="controls">
+          <nav aria-label="Hardware category"></nav>
+          <label class="flex"
+            >Ship to
+            <select id="country"></select
+          ></label>
+        </div>
+        <div id="summary" class="row">
+          <div>
+            <h2 id="heading" aria-live="polite"></h2>
+            <p id="note"></p>
+          </div>
+          <div id="filters">
+            <label><input id="available" type="checkbox" /> Available only</label
+            ><label><input type="checkbox" id="online" /> Online orders only</label
+            ><select id="sort" aria-label="Sort offers">
+              <option value="best">Local sellers first</option>
+              <option value="price">Lowest price first</option>
+              <option value="az">Seller A–Z</option>
+            </select>
+          </div>
+        </div>
+        <div id="cards"></div>
+        <div class="notice">
+          <span id="shield"></span
+          ><span
+            >Prototype · Example data or vendor-supplied listings. No payments or messages are sent.
+            <a href="https://wiki.openshock.org/home/safety-rules" target="_blank" rel="noreferrer"
+              >Read the safety guide ↗</a
+            ></span
+          >
+        </div>
+      </main>
+      <footer>
+        <span id="sync" role="status">Loading catalog…</span>
+        <div id="links" class="flex">
+          <button id="exit" hidden>Exit preview</button
+          ><button onclick="document.getElementById('import').click()">Preview catalog file</button
+          ><input type="file" id="import" accept=".json" hidden /> ·
+          <a href="editor.html">Seller tools ↗</a>
+        </div>
+      </footer>
+    </div>
+    <dialog aria-labelledby="title">
+      <div class="row">
+        <h2 id="title"></h2>
+        <button aria-label="Close" class="close">×</button>
+      </div>
+      <div id="content"></div>
+    </dialog>
+    <script src="vendor-template/validate.cjs"></script>
+    <script src="examples.js"></script>
+    <script>
+      const $ = (id) => document.getElementById(id);
+      const icons = {
+        kit: "M3 7 12 2l9 5v10l-9 5-9-5z M3 7l9 5 9-5M12 12v10M7.5 4.5l9 5",
+        hub: "M5 5h14v14H5z M9 9h6v6H9z M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3",
+        device: "M14 2 4 14h7l-1 8 10-12h-7z",
+        extra: "M8 3h8v5H8z M3 14h7v7H3z M14 14h7v7h-7z M12 8v3H6v3m6-3h6v3",
+        arrow: "M4 12h16m-6-6 6 6-6 6",
+        shield: "M12 2 3 6v6q0 6 9 10 9-4 9-10V6z M8 12l3 3 5-6",
+      };
+      const icon = (k) =>
+        '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="' + icons[k] + '"/></svg>';
+      $("shield").innerHTML = icon("shield");
+      const countries = {
+        NO: "Norway",
+        AU: "Australia",
+        BR: "Brazil",
+        CA: "Canada",
+        FR: "France",
+        DE: "Germany",
+        NL: "Netherlands",
+        SE: "Sweden",
+        GB: "United Kingdom",
+        US: "United States",
+      };
+      const types = {
+        kit: ["Starter kits", "Assembled hub and compatible shocker included."],
+        hub: ["Hubs", "Already have a compatible shocker? Start here."],
+        device: ["Shockers", "Requires a compatible hub. Check your model before ordering."],
+        extra: ["Accessories", "Cases and spare parts. Hardware sold separately."],
+      };
+      let category = "kit";
+      const dest = $("country"),
+        online = $("online"),
+        sort = $("sort"),
+        dialog = document.querySelector("dialog"),
+        nav = document.querySelector("nav");
+      for (const [code, name] of Object.entries(countries)) dest.add(new Option(name, code));
+      const escapeText = (s) =>
+        String(s).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+      const money = (n) => "€" + n.toFixed(2);
+      const ask = (o) => o.method === "Inquiry";
+      const offers = [];
+      let sources = [],
+        preview = null;
+      const hosted = location.protocol.startsWith("http");
+      const regionNames = new Intl.DisplayNames(["en"], { type: "region" });
+      const states = {
+        stock: "In stock",
+        low: "Low stock",
+        custom: "Made to order",
+        preorder: "Preorder",
+        out: "Out of stock",
+        unknown: "Unknown",
+        paused: "Sales paused",
+      };
+      function rebuild() {
+        offers.length = 0;
+        const rows = preview ? [{ data: preview, good: Date.now() }] : sources;
+        for (const [index, row] of rows.entries()) {
+          if (!row.data) continue;
+          const { vendor, country, shipsTo, products, paused } = row.data;
+          for (const code of [country, ...shipsTo]) {
+            if (!Object.hasOwn(countries, code)) {
+              countries[code] = regionNames.of(code) || code;
+              dest.add(new Option(countries[code], code));
+            }
+          }
+          const minutes = row.failed ? (Date.now() - row.good) / 60000 : 0;
+          for (const p of products) {
+            const state = paused
+              ? "paused"
+              : p.availability === "stock" && !p.stock
+                ? "out"
+                : minutes >= 30
+                  ? "unknown"
+                  : p.availability === "stock" && p.stock <= 3
+                    ? "low"
+                    : p.availability;
+            const label =
+              state === "low"
+                ? "Only " + p.stock + " left"
+                : state === "unknown" && minutes >= 30
+                  ? "Stock unconfirmed"
+                  : states[state];
+            offers.push({
+              ...p,
+              index,
+              vendor,
+              country,
+              shipsTo,
+              state,
+              label,
+              expired: minutes >= 1440,
+              color: ["#99dedb", "#c2afff", "#ffbd91", "#ff95b9", "#8abaff", "#9ee0b9"][index % 6],
+              disabled: ["unknown", "out", "paused"].includes(state),
+            });
+          }
+        }
+      }
+      async function load() {
+        if (hosted) {
+          try {
+            const response = await fetch("/catalog", { cache: "no-store" });
+            if (!response.ok) throw Error();
+            const rows = await response.json();
+            for (const row of rows) if (row.data) validateCatalog(row.data);
+            sources = rows;
+          } catch {
+            sources = sources.map((row) => ({ ...row, failed: true }));
+            if (!sources.length) {
+              $("sync").textContent =
+                "Catalog unavailable. Run node server.mjs or open the file offline.";
+              return;
+            }
+          }
+        } else
+          sources = examples.map((data) => ({ data: validateCatalog(data), good: Date.now() }));
+        if (!preview) render();
+      }
+      function statusLine() {
+        const failures = sources.filter((r) => r.failed).length;
+        $("sync").textContent = preview
+          ? "Private file preview · " + preview.vendor
+          : failures
+            ? failures + " catalog(s) unavailable · Showing last successful data where possible"
+            : hosted
+              ? "Catalog connected · Checks every 5 min"
+              : "Offline sample catalog";
+        $("exit").hidden = !preview;
+      }
+      $("import").onchange = async (e) => {
+        try {
+          const file = e.target.files[0];
+          if (!file) return;
+          if (file.size > 128000) throw Error("File too large");
+          preview = validateCatalog(JSON.parse(await file.text()));
+          rebuild();
+          dest.value = preview.shipsTo[0];
+          category = preview.products[0]?.category || "kit";
+          online.checked = $("available").checked = false;
+          render();
+        } catch (error) {
+          modal("Invalid catalog", escapeText(error.message));
+        } finally {
+          e.target.value = "";
+        }
+      };
+      $("exit").onclick = () => {
+        preview = null;
+        dest.value = "NO";
+        category = "kit";
+        render();
+      };
+
+      function render() {
+        statusLine();
+        rebuild();
+        const list = offers.filter(
+          (o) =>
+            o.category === category &&
+            o.shipsTo.includes(dest.value) &&
+            (!online.checked || !ask(o)) &&
+            (!$("available").checked ||
+              (!o.expired &&
+                (!o.disabled ||
+                  (o.state === "unknown" && o.availability === "stock" && o.stock > 0)))),
+        );
+        list.sort((a, b) =>
+          sort.value === "az"
+            ? a.vendor.localeCompare(b.vendor)
+            : sort.value === "price"
+              ? (a.price ?? Infinity) - (b.price ?? Infinity)
+              : Number(b.country === dest.value) - Number(a.country === dest.value) ||
+                Number(ask(a)) - Number(ask(b)),
+        );
+        for (const b of nav.children) b.setAttribute("aria-pressed", b.dataset.kind === category);
+        $("heading").textContent =
+          list.length + " offer" + (list.length === 1 ? "" : "s") + " for " + countries[dest.value];
+        $("note").textContent = types[category][1];
+        $("cards").innerHTML = list
+          .map(
+            (o) => `<article>
+ <div class="seller"><span class="avatar" style="--tint:${o.color}">${escapeText(o.vendor[0].toUpperCase())}</span>
+ <div><b>${escapeText(o.vendor)}</b><br><small>Ships from ${countries[o.country]}</small></div></div>
+ <div class="product"><h3>${escapeText(o.product)}</h3><p>${escapeText(o.contents)}</p></div>
+ <div><div class="status ${o.disabled ? "bad" : ask(o) || o.state === "low" ? "ask" : ""}">${(o.label || (ask(o) ? "Made to order" : "In stock")) + " · " + o.method}</div>
+ <div class="row"><span class="price">${ask(o) ? "Ask for price" : money(o.price)}</span><small>${ask(o) ? "Inquiry only" : "Excl. shipping"}</small></div></div>
+ <button ${o.disabled ? "disabled" : ""} class="action ${ask(o) ? "outline" : ""}">${o.disabled ? o.label : ask(o) ? "Prepare inquiry" : o.state === "preorder" ? "Review preorder" : "Review offer"} ${icon("arrow")}</button></article>`,
+          )
+          .join("");
+        if (!list.length) {
+          const hidden =
+            online.checked &&
+            offers.some((o) => o.category === category && o.shipsTo.includes(dest.value) && ask(o));
+          $("cards").innerHTML =
+            '<article id="empty"><h3>No matching offers</h3><p>' +
+            (hidden
+              ? "Some sellers take inquiries for this destination."
+              : "Try a different category or change the filters.") +
+            "</p><button>" +
+            (hidden ? "Include inquiries" : "Reset filters") +
+            "</button></article>";
+          $("empty").querySelector("button").onclick = () => {
+            online.checked = false;
+            $("available").checked = false;
+            if (!hidden) {
+              category = "kit";
+              dest.value = "NO";
+            }
+            render();
+          };
+        } else
+          document
+            .querySelectorAll("article button")
+            .forEach((b, i) => (b.onclick = () => review(list[i])));
+      }
+      for (const [k, [name]] of Object.entries(types)) {
+        const b = document.createElement("button");
+        b.dataset.kind = k;
+        b.innerHTML = icon(k) + name;
+        b.onclick = () => {
+          category = k;
+          render();
+        };
+        nav.append(b);
+      }
+      for (const input of [sort, online, dest, $("available")]) input.onchange = render;
+      function modal(title, html) {
+        $("title").textContent = title;
+        $("content").innerHTML = html;
+        if (!dialog.open) dialog.showModal();
+        dialog.scrollTop = 0;
+        dialog.querySelector(".close").focus();
+      }
+      dialog.querySelector(".close").onclick = () => dialog.close();
+      dialog.onclick = (e) => {
+        if (e.target === dialog && !dialog.matches(":hover")) dialog.close();
+      };
+      function review(o) {
+        if (o.disabled) return;
+        let qty = 1;
+        const name = escapeText(o.vendor);
+        const details = `<div class="box"><b>${escapeText(o.product)}</b><p>${escapeText(o.contents)}</p><small>${name} · ${countries[o.country]} → ${countries[dest.value]}</small></div>`;
+        if (ask(o)) {
+          modal(
+            "Contact " + o.vendor,
+            details +
+              "<p>Copy this draft for " +
+              escapeText(new URL(o.url).hostname) +
+              '.</p><textarea id="draft" aria-label="Message draft" rows="6"></textarea><button class="action" id="copy">Copy inquiry</button>',
+          );
+          $("draft").value =
+            "Hi " +
+            o.vendor +
+            "! I’m interested in your " +
+            o.product +
+            " (" +
+            o.contents +
+            "). Can you confirm availability, total price with shipping to " +
+            countries[dest.value] +
+            ", and estimated dispatch date?";
+          $("copy").onclick = async () => {
+            const d = $("draft");
+            d.select();
+            try {
+              await navigator.clipboard.writeText(d.value);
+              $("copy").textContent = "Copied";
+            } catch {
+              $("copy").textContent = "Selected · copy with Ctrl/Cmd + C";
+            }
+          };
+          return;
+        }
+        modal(
+          "Review your offer",
+          details +
+            `<label class="row">Quantity <select id="qty">${[1, 2, 3, 4, 5]
+              .filter((n) => o.availability !== "stock" || n <= o.stock)
+              .map((n) => "<option>" + n + "</option>")
+              .join("")}</select></label>
+ <div class="row"><b>Subtotal</b><strong id="total">${money(o.price)}</strong></div>
+ <p>${name} confirms shipping, taxes and availability at checkout. This demo won’t open a real checkout.</p>
+ <button class="action" id="go">Continue to ${name} ${icon("arrow")}</button>`,
+        );
+        $("qty").onchange = () => {
+          qty = Number($("qty").value);
+          $("total").textContent = money(o.price * qty);
+        };
+        $("go").onclick = () => {
+          rebuild();
+          if (o.index !== undefined) {
+            const current = offers.find(
+              (x) =>
+                x.vendor === o.vendor &&
+                x.id === o.id &&
+                x.url === o.url &&
+                x.method === o.method &&
+                x.shipsTo.includes(dest.value),
+            );
+            if (
+              !current ||
+              current.disabled ||
+              current.price !== o.price ||
+              current.availability !== o.availability ||
+              current.product !== o.product ||
+              current.contents !== o.contents ||
+              (current.availability === "stock" && current.stock < qty)
+            ) {
+              render();
+              modal("Offer changed", "<p>Check the updated listing before continuing.</p>");
+              return;
+            }
+          }
+          const kind = {
+            Shopify: "Preloaded Shopify cart",
+            Stripe: "Stripe payment page",
+            Etsy: "Etsy listing",
+            Store: "Seller storefront",
+          }[o.method];
+          modal(
+            kind,
+            '<span class="kicker">Simulated handoff</span>' +
+              details +
+              '<div class="row"><span>' +
+              qty +
+              " × " +
+              money(o.price) +
+              "</span><b>" +
+              money(o.price * qty) +
+              "</b></div><p>" +
+              name +
+              " would handle payment, delivery and returns through " +
+              o.method +
+              ". " +
+              (o.method === "Shopify"
+                ? "Your items would be added to the seller’s cart."
+                : "Confirm your quantity on the seller’s page.") +
+              "</p><p>Destination · " +
+              escapeText(new URL(o.url).hostname) +
+              '</p><p>No order was created. OpenShock received no payment or address information.</p><button class="action" id="done">Back to offers</button>',
+          );
+          $("done").onclick = () => dialog.close();
+        };
+      }
+      $("help").onclick = () =>
+        modal(
+          "How it works",
+          '<p>Pick your destination and the hardware you need. A starter kit includes both devices. If you already own one, check the model before buying the other.</p><p>Online offers take you to one independent seller. For custom orders, prepare a message and request a quote. Sellers handle fulfillment and support.</p><p>This prototype uses sample prices in euros. Sellers publish their own catalog files. No OpenShock login is required. File previews stay in your browser.</p><a href="https://wiki.openshock.org/vendors/hardware" target="_blank" rel="noreferrer">Browse the real vendor directory ↗</a>',
+        );
+      load();
+      if (hosted) setInterval(load, 30000);
+    </script>
+  </body>
+</html>
