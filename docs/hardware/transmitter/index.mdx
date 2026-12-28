@@ -16,6 +16,25 @@ Any 433 MHz transmitter that is compatible with ASK / OOK should work with OpenS
   ESP's board, or use a logic-level shifter if your transmitter ***really* requires** more than 3V
   power to operate.
 </Callout>
-Below are transmitters that have been tested to work.
+
+## Tested
+
+These transmitters have been tested to work.
 
 - [Open Smart](/hardware/transmitter/china/open-smart)
+- [H34S-433M](/hardware/transmitter/china/h34s-433m)
+
+## Should work, untested
+
+Based on their datasheets, these transmitters should work, but we have not tested them.
+
+- [M5Stack Unit RF433T](/hardware/transmitter/china/m5stack-rf433t) (power it from 3.3V, not 5V)
+- [NiceRF STX882](/hardware/transmitter/china/stx882)
+- [QIACHIP WL102-341](/hardware/transmitter/china/wl102-341) (power it from 3.3V, not 5V)
+
+## Not recommended or not supported
+
+- **FS1000A / XY-FST**: many sellers list a minimum supply of 3.5V, so it may have poor range or not work at all from 3.3V.
+- **CC1101**: not supported yet. It has to be configured over SPI, which the current firmware does not do. Support is being discussed in [Firmware PR #603](https://github.com/OpenShock/Firmware/pull/603).
+- **Receivers**, such as the RF433R, SRX882, WL101 and XY-MK-5V: these cannot transmit. They are often sold in a kit with a transmitter.
+- **315 MHz versions**: shockers use 433 MHz. Some modules are sold in both frequencies, so check before you buy.

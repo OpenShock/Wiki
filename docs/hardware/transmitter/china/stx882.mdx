@@ -1,0 +1,52 @@
+---
+tags:
+  - hardware
+  - transmitter
+  - vendor:nicerf
+title: NiceRF STX882
+description: NiceRF STX882 433 MHz transmitter module. Should work with OpenShock hubs at 3.3V, untested.
+icon: Radio
+---
+
+<Callout type="info" title="Untested">
+  Based on its datasheet, this module should work with OpenShock, but we have not tested it.
+</Callout>
+
+### Where to buy
+
+- [NiceRF](https://www.nicerf.com/ask-modules/433mhz-ask-transmitter-module-stx882.html)
+- [Tindie](https://www.tindie.com/products/NiceRF/stx882-ask-transmitter-module/)
+- [Make Electronics](https://make.net.za/product/3me0313/) (South Africa)
+- [Amazon search](https://www.amazon.com/s?k=STX882+433MHz) (US, mostly kits with a receiver)
+- [AliExpress search](https://www.aliexpress.com/w/wholesale-stx882-433mhz.html)
+- [eBay search](https://www.ebay.com/sch/i.html?_nkw=STX882+433MHz)
+
+Make sure to get the **433 MHz** version (STX882-433). It is also sold in a 315 MHz version, which will not work. The SRX882, often sold in the same kit, is a receiver and is not needed.
+
+### Wiring
+
+| Pin  | Connect to          |
+| ---- | ------------------- |
+| VCC  | 3.3V                |
+| GND  | GND                 |
+| DATA | Your RF TX GPIO pin |
+| ANT  | Antenna             |
+
+The ANT pad is the single hole in the corner, opposite the other three pins. The module needs an antenna: use a 433 MHz antenna, or solder on a straight piece of wire about 17 cm long.
+
+### Specifications
+
+- 433.92 MHz, ASK
+- 1.2V to 6V supply
+- About 15 dBm output power at 3.3V
+
+### Documentation
+
+- [STX882 datasheet](https://www.nicerf.com/pdf/stx882-100mw-high-power-ask-transmitter-module-v2.1.pdf)
+
+### Media
+
+![NiceRF STX882 front](../../../static/transmitters/stx882.webp)
+![NiceRF STX882 back](../../../static/transmitters/stx882-back.webp)
+![NiceRF STX882 at an angle](../../../static/transmitters/stx882-angle.webp)
+![NiceRF STX882 with a spring antenna and with an external antenna](../../../static/transmitters/stx882-antennas.webp)

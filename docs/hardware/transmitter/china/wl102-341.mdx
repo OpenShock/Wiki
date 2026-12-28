@@ -1,0 +1,56 @@
+---
+tags:
+  - hardware
+  - transmitter
+  - vendor:qiachip
+title: QIACHIP WL102-341
+description: QIACHIP WL102-341 433 MHz transmitter module. Should work with OpenShock hubs at 3.3V, untested.
+icon: Radio
+---
+
+<Callout type="warn" title="Use 3.3V, not 5V">
+  This module is only rated for a 2.0V to 3.6V supply. Connect it to a **3.3V** pin on your ESP32.
+</Callout>
+
+<Callout type="info" title="Untested">
+  Based on its datasheet, this module should work with OpenShock, but we have not tested it.
+</Callout>
+
+### Where to buy
+
+- [QIACHIP](https://qiachip.com/products/superheterodyne-433mhz-rf-transmitter-and-receiver-module-wl102-341) (sold as a kit with a receiver)
+- [Universal-Solder](https://www.universal-solder.ca/product/superheterodyne-433mhz-transmitter-receiver-kit/) (Canada, sold as a kit with a receiver)
+- [Amazon search](https://www.amazon.com/s?k=QIACHIP+WL102+433MHz) (US, sold as kits with a receiver)
+- [AliExpress search](https://www.aliexpress.com/w/wholesale-wl102-341.html)
+- [eBay search](https://www.ebay.com/sch/i.html?_nkw=WL102-341)
+
+You only need the **WL102** (transmitter). The WL101 or RX470 board often sold in the same kit is a receiver.
+
+### Wiring
+
+| Pin              | Connect to                 |
+| ---------------- | -------------------------- |
+| +                | 3.3V                       |
+| -                | GND                        |
+| DAT              | Your RF TX GPIO pin        |
+| EN               | 3.3V, or leave unconnected |
+| Antenna (corner) | Antenna                    |
+
+EN is already connected to the power supply on this module, so it cannot be used to put the module to sleep. Do not connect it to GND or a GPIO pin.
+
+The module needs an antenna: use the one that came with it, or solder on a straight piece of wire about 17 cm long.
+
+### Specifications
+
+- 433.92 MHz, ASK / OOK
+- 2.0V to 3.6V supply
+- About 11 dBm output power
+
+### Documentation
+
+- [WL102-341 manual](https://qiachip.github.io/qiachip/WL102-341/QIACHIP_WL102-341/)
+
+### Media
+
+![QIACHIP WL102-341 back (top) and front (bottom)](../../../static/transmitters/wl102-341.webp)
+![QIACHIP WL102-341 dimensions](../../../static/transmitters/wl102-341-size.webp)
