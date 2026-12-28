@@ -5,7 +5,6 @@ import { Callout } from "fumadocs-ui/components/callout";
 import { Accordion, Accordions } from "fumadocs-ui/components/accordion";
 import { Card, Cards } from "fumadocs-ui/components/card";
 import { Step, Steps } from "fumadocs-ui/components/steps";
-import { VendorPicker } from "./vendor-picker";
 
 export function getMDXComponents(components?: MDXComponents) {
   return {
@@ -19,7 +18,6 @@ export function getMDXComponents(components?: MDXComponents) {
     Cards,
     Step,
     Steps,
-    VendorPicker,
     ...components,
     // HTML `ref` attribute conflicts with `forwardRef`
     pre: ({ ref: _ref, children, ...props }) => (

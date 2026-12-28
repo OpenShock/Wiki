@@ -10,7 +10,6 @@ export const baseOptions: BaseLayoutProps = {
   links: [
     { text: "Guides", url: "/guides/quickstart/what-you-need" },
     { text: "Hardware", url: "/hardware" },
-    { text: "Vendors", url: "/vendors/hardware" },
     { text: "Help", url: "/troubleshooting/hub" },
     { text: "Developer", url: "/dev" },
     {
