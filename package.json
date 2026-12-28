@@ -9,8 +9,7 @@
     "start": "next start",
     "deploy": "cf deploy ./out",
     "deploy:preview": "cf previews deploy ./out",
-    "types:check": "fumadocs-mdx && next typegen && tsc --noEmit",
-    "postinstall": "fumadocs-mdx",
+    "types:check": "next typegen && tsc --noEmit",
     "lint": "oxlint src/",
     "format": "oxfmt --write src/ docs/",
     "format:check": "oxfmt --check src/ docs/"
