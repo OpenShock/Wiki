@@ -1,26 +1,110 @@
 ---
 title: Compiling Firmware
-description: Build and flash OpenShock firmware from source using VSCode and PlatformIO.
+description: Build and flash OpenShock firmware from source using ESP-IDF, or PlatformIO for 1.6.0.
 icon: Terminal
+# TODO(fw-next-stable): recheck the 2.0 partition warnings, which were checked against develop before the 2.0 release.
+# TODO(fw-next-stable): 'Building 1.6.0' (PlatformIO) can go once stable firmware is built with ESP-IDF.
 ---
 
-<Callout type="info" title="Still brewing!">
-  This article heavily under development; expect frequent changes.
-</Callout>
+The `develop` branch is built with ESP-IDF. Version 1.6.0 is built with PlatformIO, see [Building 1.6.0](#building-160).
+
+The [firmware developer guide](https://github.com/OpenShock/Firmware/blob/develop/docs/DEVELOPING.md) is the full reference for `develop`, including VS Code and CLion setup, tests and troubleshooting.
+
 ## Requirements
 
 - [Git](https://git-scm.com/downloads)
-- [VSCode](https://visualstudio.microsoft.com/#vscode-section)
-- [PlatformIO IDE](https://platformio.org/install/ide?install=vscode)
+- [ESP-IDF](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/get-started/index.html) v6.1, installed with the Espressif installer (EIM)
+- Python 3.13
+- Node.js 26 and pnpm 12, for the captive portal frontend
 
-Clone [OpenShock/Firmware](https://github.com/OpenShock/Firmware) to a folder on your PC.
+## Get the source
 
+Clone [OpenShock/Firmware](https://github.com/OpenShock/Firmware) with its submodules. The build fails without them. One submodule uses an SSH address, so this command makes Git use HTTPS instead. That way you don't need an SSH key on GitHub.
+
+```sh
+git -c url.https://github.com/.insteadOf=git@github.com: clone --recurse-submodules https://github.com/OpenShock/Firmware.git
+cd Firmware
 ```
-git clone https://github.com/OpenShock/Firmware.git
+
+## Install the Python dependencies
+
+Use a virtual environment of your own, not the one that comes with ESP-IDF.
+
+```sh
+python -m venv .venv
 ```
 
-Open the folder you just downloaded with VSCode. Allow time for PlatformIO to initialize the IDE. Once it has completed, pick the project environment based on the board you would like to compile for under the new PlatformIO icon.
+Activate it on Linux or macOS:
+
+```sh
+. .venv/bin/activate
+```
+
+Or on Windows, in PowerShell or cmd:
+
+```bat
+.venv\Scripts\activate
+```
+
+Then install the dependencies:
+
+```sh
+pip install --require-hashes -r requirements.txt
+```
+
+## Build and flash
+
+<Callout type="warn" title="Flashing 2.0 over 1.x firmware discards your settings">
+  The `develop` branch is the upcoming 2.0 firmware. Its partition layout is **not compatible** with
+  1.x firmware, including 1.6.0. Flashing it onto a hub running 1.x overwrites the partition table,
+  and the old settings are not carried over. You will lose your Wi-Fi networks, account link, pins and
+  other settings.
+
+Write down anything you need first, and expect to set up the hub again afterwards.
+
+</Callout>
+
+Run these from the virtual environment. On Windows, use PowerShell or cmd, not Git Bash.
+
+Build:
+
+```sh
+python scripts/build.py OpenShock-Core-V2
+```
+
+Build and flash:
+
+```sh
+python scripts/build.py OpenShock-Core-V2 flash -p COM4
+```
+
+Open the serial monitor:
+
+```sh
+python scripts/build.py OpenShock-Core-V2 monitor -p COM4
+```
+
+Replace `OpenShock-Core-V2` with your board and `COM4` with your serial port. Board names are the file names in the [`boards`](https://github.com/OpenShock/Firmware/tree/develop/boards) folder, without `.defaults`.
+
+If flashing does not start, you may need to [start the bootloader manually](/guides/openshock/how-to-flash-your-board#manually-start-bootloader).
+
+## Building 1.6.0
+
+<Callout type="warn" title="Going back from 2.0 also discards your settings">
+  1.6.0 cannot read settings saved by 2.0 (`develop`) firmware. You will need to set up the hub
+  again after flashing. Run both upload tasks below, as 1.6.0 also needs its own filesystem image.
+</Callout>
+
+You need [VSCode](https://visualstudio.microsoft.com/#vscode-section) and the [PlatformIO IDE](https://platformio.org/install/ide?install=vscode) extension, plus Node.js 26 and pnpm 11 for the captive portal frontend.
+
+Clone with submodules here too. Without them the frontend cannot be built, and the hub's setup page may be missing after flashing.
+
+```sh
+git -c url.https://github.com/.insteadOf=git@github.com: clone --recurse-submodules --branch 1.6.0 https://github.com/OpenShock/Firmware.git
+```
+
+Open the folder in VSCode and wait for PlatformIO to initialize. Then pick the project environment for your board under the PlatformIO icon.
 
 ![An image showing where to find the icon for 'Pick project environment'](../../static/diy/software/compiling/platformio.png)
 
-First, run the `PlatformIO > Project Tasks > General > Upload` task, then run `Platform > Upload Filesystem Image`. These tasks auto-build the latest changes and then upload the code to a connected micro-controller. This may require pressing the reset button on your micro-controller, refer to the documentation for your specific board for more information.
+First, run the `PlatformIO > Project Tasks > General > Upload` task, then run `Platform > Upload Filesystem Image`. These tasks build the code and upload it to the connected board. You may need to press the reset button on your board afterwards.

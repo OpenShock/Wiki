@@ -2,6 +2,7 @@
 title: Serial Commands
 description: Reference for the commands you can send to the OpenShock firmware over a serial (USB) connection.
 icon: Terminal
+# TODO(fw-next-stable): page describes 1.6.0. Add 'estop latching' and other new commands when the next stable ships.
 ---
 
 The firmware has a small command console on its serial port. You can use it to view or change settings, troubleshoot the hub, or recover it when the web UI can't be reached.
@@ -28,7 +29,7 @@ When the hub boots, it prints a welcome banner with version information. Type `h
 =======================================
 ```
 
-On boards with native USB (for example ESP32-S2/S3), the console runs on both the USB port and the UART pins, and responses are sent to both.
+On ESP32-S3 and ESP32-C3 boards, the console runs on both the USB port and the UART pins, and responses are sent to both.
 
 ## Syntax
 
@@ -147,18 +148,18 @@ rftransmit {"model":"caixianlin","id":12345,"type":"vibrate","intensity":50,"dur
 
 <Callout type="warn" title="No limits are applied">
   `rftransmit` sends directly to the radio. It skips the share limits and other safety checks in the
-  OpenShock app. Test with `vibrate` or `sound` first, and read the [safety
-  rules](/home/safety-rules).
+  OpenShock app. Only an active E-Stop still blocks it. Test with `vibrate` or `sound` first, and
+  read the [safety rules](/home/safety-rules).
 </Callout>
 
 ### Emergency stop
 
-| Command                | Description                                                           |
-| ---------------------- | --------------------------------------------------------------------- |
-| `estop enabled`        | Show whether the [E-Stop](/guides/openshock/e-stop-guide) is enabled. |
-| `estop enabled <bool>` | Enable or disable the E-Stop.                                         |
-| `estop pin`            | Print the GPIO pin used for the E-Stop button.                        |
-| `estop pin <pin>`      | Set the E-Stop GPIO pin.                                              |
+| Command                | Description                                                                        |
+| ---------------------- | ---------------------------------------------------------------------------------- |
+| `estop enabled`        | Show whether the [E-Stop](/guides/openshock/e-stop-guide) is enabled.              |
+| `estop enabled <bool>` | Enable or disable the E-Stop. Set a pin first. It cannot be disabled while active. |
+| `estop pin`            | Print the GPIO pin used for the E-Stop button.                                     |
+| `estop pin <pin>`      | Set the E-Stop GPIO pin. It cannot be changed while the E-Stop is active.          |
 
 ### Configuration backup
 

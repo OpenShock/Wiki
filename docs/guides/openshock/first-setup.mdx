@@ -2,6 +2,8 @@
 title: First time setup
 description: Pair your hub with Wi-Fi and your OpenShock account, then connect your first shocker.
 icon: Play
+# TODO(fw-next-stable): the setup network has the default password 'openshock' on develop. Update step 1 once stable has it.
+# TODO(fw-next-stable): recheck setup portal wording and the 10.10.10.10 address, written for 1.6.0.
 ---
 
 <Callout type="error" title="Safety Warning">
@@ -30,6 +32,8 @@ icon: Play
 
 1. Plug your hub in and ensure it has power.
 2. On your phone, search for a Wi-Fi network named similar to `OpenShock-XX:XX:XX:XX:XX:XX` and connect to it.
+   - On firmware 1.6.0 the network has no password.
+   - On non-stable firmware (`develop` branch) the default password is `openshock`.
 
 <Accordions>
   <Accordion title="Images (click to expand)">
@@ -98,7 +102,7 @@ If you entered the wrong password, delete the network and try again.
 
 1. Open the context menu of your hub.
 2. Select **Pair** and press **Get Pair Code**. This will generate a new pair code, valid for 15 minutes.
-3. On your phone, type the code into the **Pair Code** field of the hub's **Account** step, then press **Link**. After you link the hub to your account, it should shut down its own Wi-Fi network.
+3. On your phone, type the code into the **Link Code** field of the hub's **Account** step, then press **Link**. Once the account is linked, press **Done**. The hub will then shut down its own Wi-Fi network.
 
 <Accordions>
   <Accordion title="Images (click to expand)">

@@ -1,0 +1,42 @@
+---
+tags:
+  - hardware
+  - board
+  - vendor:wemos
+  - chip:esp32-s3
+  - compat:full
+  - support:full
+title: Wemos Lolin S3 Mini
+description: The Wemos Lolin S3 Mini is a compact ESP32-S3 board with 4 MB flash, fully compatible with OpenShock.
+icon: Cpu
+# TODO(fw-per-release): LED pin and missing default transmit pin match the firmware board definition as of 1.6.0. Recheck if it changes.
+---
+
+<Callout type="success" title="Fully compatible">
+  This product is fully compatible with OpenShock.
+</Callout>
+
+- [Official webpage](https://www.wemos.cc/en/latest/s3/s3_mini.html)
+
+## Specifications
+
+- ESP32-S3FH4R2
+- 4MB Flash
+- 2MB PSRAM
+
+## Pinout
+
+- GPIO 47 for RGB (WS2812B) LED
+
+The firmware has no default transmit pin for this board. Set the pin your 433 MHz transmitter is connected to during setup.
+
+## Buying
+
+- [AliExpress](https://www.aliexpress.com/item/3256805262904443.html) (official Lolin store)
+
+## Media
+
+![Wemos Lolin S3 Mini - Front (photo: Wemos)](../../../static/boards/wemos-s3-mini/front.webp)
+![Wemos Lolin S3 Mini - Back (photo: Wemos)](../../../static/boards/wemos-s3-mini/back.webp)
+
+Photos: [Wemos](https://www.wemos.cc/en/latest/s3/s3_mini.html)

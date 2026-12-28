@@ -1,0 +1,48 @@
+---
+tags:
+  - hardware
+  - board
+  - vendor:china
+  - chip:esp32-s3
+  - compat:in-progress
+  - support:community
+title: ESP32-S3 SuperMini
+description: The ESP32-S3 SuperMini is a tiny brandless ESP32-S3 board. Needs non-stable OpenShock firmware.
+icon: Cpu
+# TODO(fw-next-stable): when stable firmware ships the ESP32-S3 SuperMini, drop the non-stable callout, description text and compat:in-progress tag, and update the row in boards/index.md.
+---
+
+<Callout type="info" title="Needs non-stable firmware">
+  This board is not supported by the stable firmware yet and still needs testing on real hardware.
+  To try it early, [build the `develop` firmware yourself](/dev/contributing/compile-firmware) with
+  the board name `ESP32-S3-SuperMini`.
+</Callout>
+
+## Specifications
+
+- ESP32-S3FH4R2
+- 4MB Flash
+- 2MB PSRAM
+- USB Type C (native USB)
+
+## Pinout
+
+- GPIO 13 is the default pin for transmitting, next to GND and 3V3
+- GPIO 48 for RGB (WS2812B) LED
+- No default E-Stop pin
+
+Some clones reportedly have a different LED, which shows red and green swapped.
+
+## Buying
+
+- [Quality RC Parts](https://qualityrcparts.com/product/esp32-s3-supermini-development-board-5-pack-type-c-dual-core-240mhz-wifi-bluetooth-5-4mb-flash-for-arduino-ide/) (US, pack of 5)
+- [AliExpress search](https://www.aliexpress.com/w/wholesale-esp32-s3-supermini.html)
+
+Many sellers offer several SuperMini boards in one listing, so make sure to pick the **ESP32-S3**.
+
+## Media
+
+![ESP32-S3 SuperMini - Front (photo: ESPBoards)](../../../static/boards/esp32s3-supermini/front.webp)
+![ESP32-S3 SuperMini - Back (photo: AliExpress seller)](../../../static/boards/esp32s3-supermini/back.webp)
+
+Photos: [ESPBoards](https://www.espboards.dev/esp32/esp32-s3-super-mini/) (front), [AliExpress seller](https://www.aliexpress.com/item/3256813421961435.html) (back)

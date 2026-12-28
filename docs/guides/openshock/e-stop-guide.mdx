@@ -2,6 +2,8 @@
 title: Using the E-Stop 101
 description: How to trigger and reset the emergency stop to immediately halt all shocker activity.
 icon: OctagonX
+# TODO(fw-next-stable): update the latching callout once stable firmware has 'estop latching'.
+# TODO(fw-per-release): 5 second reset and E-Stop clearing on restart were checked against 1.6.0 and develop.
 ---
 
 <Callout type="info" title="E-Stop for what?">
@@ -22,7 +24,18 @@ icon: OctagonX
    All shocks, vibrations and beeps will be halted, and the hub will reject all commands until the E-stop is reset.
    **That's it.**
 2. **How to reset the E-Stop**
-   Press and hold the E-Stop button for 10 seconds. This will release the E-Stop and allow new commands to be sent to the shockers.
+   Let go of the button first if you are still holding it. Then press and hold it for at least 5 seconds, and let go. The E-Stop resets once the button is released, and new commands can be sent to the shockers again.
+
+<Callout type="warn" title="Restarting the hub also resets the E-Stop">
+  The hub does not remember an active E-Stop after it restarts or loses power. If the button or
+  switch is still engaged when the hub starts, the E-Stop activates again. Otherwise it is cleared,
+  so do not rely on it to stay active through a power cycle.
+</Callout>
+
+<Callout type="info" title="Latching switches (needs non-stable firmware)">
+  Non-stable firmware can be set up for latching switches. In that mode the E-Stop resets as soon as
+  you release the switch, without the 5 second hold.
+</Callout>
 
 <Callout type="success">
   The E-Stop is a safety system to protect you and those around you. If you're having an emergency

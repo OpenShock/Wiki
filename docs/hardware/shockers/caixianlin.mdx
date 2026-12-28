@@ -5,6 +5,7 @@ tags:
 title: CaiXianlin
 description: CaiXianlin shockers are the cheap, widely-available OpenShock-compatible collars.
 icon: Zap
+# TODO(fw-next-stable): encoder link is pinned to tag 1.6.0. The old path is gone on develop.
 ---
 
 <Callout type="success" title="Compatible">
@@ -25,7 +26,7 @@ Best effort list of current AliExpress sellers. Feel free to add more sources to
 - :globe_with_meridians: [AliExpress](https://www.aliexpress.com/item/1005005823699736.html)
 - :globe_with_meridians: [AliBaba](https://www.alibaba.com/product-detail/MZ-880-Waterproof-Rechargeable-Vibrating-Dog_1600152421803.html)
 
-Amazon also caries this style of shocker under the brand "Heaflex" - if you're looking to buy in the US without dealing with tarrifs this is a good option
+Amazon also carries this style of shocker under the brand "Heaflex" - if you're looking to buy in the US without dealing with tariffs this is a good option
 
 - 🇺🇸: [Amazon](https://www.amazon.com/Training-Waterproof-Rechargeable-Vibration-Electronic/dp/B0CJDJ6LHB)
 - 🇺🇸: [Amazon](https://www.amazon.com/slopehill-Training-Electronic-Vibration-Waterproof/dp/B09DFRYNMD)
@@ -75,13 +76,13 @@ Thank you `@dasbrin` on Discord for the images.
 
 ### Packet fields
 
-| Name              | Value     | Length  | Remarks                                  |
-| ----------------- | --------- | ------- | ---------------------------------------- |
-| Transmitter ID    | 0 - 65535 | 16 bits | The collar will be Paired to this        |
-| Channel Number    | 0 - 2     | 4 bits  | The collar will be Paired to this        |
-| Action Command    | 1 - 3     | 4 bits  | 1 = Shock, 2 = Vibrate, 3 = Beep         |
-| Command Intensity | 0 - 99    | 8 bits  | Should always be 0 for beep              |
-| Message checksum  | 0 - 255   | 8 bits  | 8-bit sum of all other fields as a int32 |
+| Name              | Value     | Length  | Remarks                                     |
+| ----------------- | --------- | ------- | ------------------------------------------- |
+| Transmitter ID    | 0 - 65535 | 16 bits | The collar will be Paired to this           |
+| Channel Number    | 0 - 2     | 4 bits  | The collar will be Paired to this           |
+| Action Command    | 1 - 4     | 4 bits  | 1 = Shock, 2 = Vibrate, 3 = Beep, 4 = Light |
+| Command Intensity | 0 - 99    | 8 bits  | Should always be 0 for beep                 |
+| Message checksum  | 0 - 255   | 8 bits  | 8-bit sum of all other fields as a int32    |
 
 ### Layout
 
@@ -97,7 +98,7 @@ Thank you `@dasbrin` on Discord for the images.
 
 ## Working C++ code
 
-[Firmware CaiXianlin Encoder](https://github.com/OpenShock/Firmware/blob/develop/src/radio/rmt/CaiXianlinEncoder.cpp)
+[Firmware CaiXianlin Encoder](https://github.com/OpenShock/Firmware/blob/1.6.0/src/radio/rmt/CaiXianlinEncoder.cpp)
 
 ## Example untested RFCat code
 

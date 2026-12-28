@@ -2,6 +2,7 @@
 title: How to flash the firmware
 description: Flash OpenShock firmware onto a supported board using the web-based Flashtool.
 icon: Upload
+# TODO(fw-per-release): flashing the merged image resets saved settings, checked against 1.6.0.
 ---
 
 ## What you need
@@ -62,7 +63,7 @@ Once your hub is connected, you will see **Device connected** in green and the F
 
 Open the **Select a board...** dropdown and choose the correct [board](../../hardware/boards) from the list.
 
-Only tick **Erase before flashing** if you want to wipe everything on the hub, including its saved settings.
+Flashing resets the hub's saved settings, including Wi-Fi, account link and pins. To keep them, [update over the air](../openshock/how-to-update) instead. **Erase before flashing** wipes the whole flash chip first, and is only needed if a normal flash does not work.
 
 ![Select Board step](../../static/guides/how-to-flash/flash-select-board.png)
 

@@ -1,4 +1,4 @@
 {
   "title": "Seeed Studio",
-  "pages": ["xiao-esp32s3"]
+  "pages": ["xiao-esp32s3", "xiao-esp32c3"]
 }

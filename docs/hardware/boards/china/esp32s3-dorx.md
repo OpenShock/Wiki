@@ -4,14 +4,14 @@ tags:
   - board
   - vendor:china
   - chip:esp32-s3
-  - compat:full
-  - support:maintainers
 title: 'ESP32-S3 "Dorx"'
-description: Brandless ESP32-S3 knockoff board (N8R2 / N16R8) — fully compatible with OpenShock.
+description: Brandless ESP32-S3 knockoff board (N8R2 / N16R8). Not recommended for OpenShock due to reported flashing and stability issues.
 icon: Cpu
 ---
 
 Codenamed "Dorx", this is a brandless knockoff ESP32-S3 board with a fake "ESP32-S3-WROOM-1" module.
+
+**Avoid this board.** It has been reported to have flashing and stability issues with OpenShock.
 
 ## Variants
 

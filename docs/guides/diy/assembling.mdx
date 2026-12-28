@@ -21,11 +21,11 @@ See the [hardware buying guide here](hardware-buying). For the hub assembly you'
 
 You will need to connect the 433MHz transmitter's signal input pin to one of the ESP32's IO pins, and you can optionally connect an Emergency Stop button/switch to another pin.
 
-_Most_ of the GPIO pins on any given ESP32 board should work for both RF TX and E-Stop, however some pins are reserved for special usage and will return an error if you attempt to use them during setup. If you run into that error, adjust your setup to use a different pin with a higher number.
+_Most_ of the GPIO pins on any given ESP32 board should work for both RF TX and E-Stop, however some pins are reserved for special usage and will return an error if you attempt to use them during setup. If you run into that error, pick a different pin that your [board's page](../../hardware/boards) or its pinout shows as free for general use. For an E-Stop, also read the pin warnings in the [E-Stop guide](e-stop).
 
 Note down which GPIO pins you soldered to, as you will need to enter them during setup in a later step.
 
-For example, if you bought a [Wemos Lolin S3](../../hardware/boards/wemos/lolin-s3) and a [Open Smart Transmitter](../../hardware/transmitter/china/open-smart), simply connect the 3.3V to VCC, ground to ground, and any numbered GPIO pin to data, for example the pin 12, to your transmitter.
+For example, if you bought a [Wemos Lolin S3](../../hardware/boards/wemos/lolin-s3) and a [Open Smart Transmitter](../../hardware/transmitter/china/open-smart), simply connect the 3.3V to VCC, ground to ground, and a free GPIO pin to data on your transmitter, for example pin 12 on the Lolin S3.
 
 <Callout type="warn" title="Don't forget to enter these during setup!">
 You will need to set your RF TX pin during setup. If the pin is incorrect the transmitter wont be able to send any signals to the shockers.
