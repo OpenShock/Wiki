@@ -2,6 +2,7 @@
 title: Compiling Firmware
 description: Build and flash OpenShock firmware from source using ESP-IDF, or PlatformIO for 1.6.0.
 icon: Terminal
+# TODO(fw-next-stable): recheck the 2.0 partition warnings, which were checked against develop before the 2.0 release.
 # TODO(fw-next-stable): 'Building 1.6.0' (PlatformIO) can go once stable firmware is built with ESP-IDF.
 ---
 
@@ -53,12 +54,34 @@ pip install --require-hashes -r requirements.txt
 
 ## Build and flash
 
+<Callout type="warn" title="Flashing 2.0 over 1.x firmware discards your settings">
+  The `develop` branch is the upcoming 2.0 firmware. Its partition layout is **not compatible** with
+  1.x firmware, including 1.6.0. Flashing it onto a hub running 1.x overwrites the partition table,
+  and the old settings are not carried over. You will lose your Wi-Fi networks, account link, pins and
+  other settings.
+
+Write down anything you need first, and expect to set up the hub again afterwards.
+
+</Callout>
+
 Run these from the virtual environment. On Windows, use PowerShell or cmd, not Git Bash.
 
+Build:
+
 ```sh
-python scripts/build.py OpenShock-Core-V2                    # build
-python scripts/build.py OpenShock-Core-V2 flash -p COM4      # build and flash
-python scripts/build.py OpenShock-Core-V2 monitor -p COM4    # serial monitor
+python scripts/build.py OpenShock-Core-V2
+```
+
+Build and flash:
+
+```sh
+python scripts/build.py OpenShock-Core-V2 flash -p COM4
+```
+
+Open the serial monitor:
+
+```sh
+python scripts/build.py OpenShock-Core-V2 monitor -p COM4
 ```
 
 Replace `OpenShock-Core-V2` with your board and `COM4` with your serial port. Board names are the file names in the [`boards`](https://github.com/OpenShock/Firmware/tree/develop/boards) folder, without `.defaults`.
@@ -66,6 +89,11 @@ Replace `OpenShock-Core-V2` with your board and `COM4` with your serial port. Bo
 If flashing does not start, you may need to [start the bootloader manually](/guides/openshock/how-to-flash-your-board#manually-start-bootloader).
 
 ## Building 1.6.0
+
+<Callout type="warn" title="Going back from 2.0 also discards your settings">
+  1.6.0 cannot read settings saved by 2.0 (`develop`) firmware. You will need to set up the hub
+  again after flashing. Run both upload tasks below, as 1.6.0 also needs its own filesystem image.
+</Callout>
 
 You need [VSCode](https://visualstudio.microsoft.com/#vscode-section) and the [PlatformIO IDE](https://platformio.org/install/ide?install=vscode) extension, plus Node.js 26 and pnpm 11 for the captive portal frontend.
 

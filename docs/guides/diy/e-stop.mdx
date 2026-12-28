@@ -11,7 +11,7 @@ icon: OctagonX
 ## What you need
 
 - A normally-open button or momentary switch (it only connects while pressed)
-- A 10k resistor (optional, used as an external pull-up)
+- A 10k resistor (recommended, used as an external pull-up)
 - Soldering station
 - Hookup wire (optional, depending on whether the pins line up)
 
@@ -19,9 +19,26 @@ icon: OctagonX
 
 Connect the button between one of the ESP32's IO pins and ground (GND). The firmware treats the E-Stop as pressed when the pin is pulled **low**.
 
-The firmware turns on the ESP32's internal pull-up, so a resistor is not strictly required. For a stronger pull-up, which helps with long wires or electrical noise, add a 10k resistor between the IO pin and 3.3V as shown below.
+We recommend adding a 10k pull-up resistor between the IO pin and 3.3V as shown below for the Lolin S3, even if the pin has an internal pull-up. The firmware turns on the internal pull-up where there is one, but it is weak. An external resistor holds the pin high more reliably, especially with long wires or electrical noise.
 
-![E-Stop button between GPIO 10 and ground, with a 10k pull-up resistor to 3.3V](../../static/diy/pullupexample.png)
+![Example using GPIO 10: E-Stop button between GPIO 10 and ground, with a 10k pull-up resistor to 3.3V](../../static/diy/pullupexample.png)
+
+<Callout type="warn" title="Not all pins have an internal pull-up">
+  For example, GPIO 34 to 39 on the original ESP32 have none. On pins like these the external
+  resistor is **required**. Without it the pin floats, and the E-Stop may trigger randomly or not
+  work reliably.
+</Callout>
+
+<Callout type="error" title="Do not use GPIO 10 or 12 on the original ESP32">
+  The GPIO 10 example is for the Lolin S3. On boards with the original ESP32, such as the D1 Mini
+  ESP32:
+
+- **GPIO 12** with an external pull-up can select the wrong flash voltage and stop the board from booting.
+- **GPIO 10** can interfere with the board's flash memory.
+
+Firmware 1.6.0 accepts both pins without an error, so check your wiring yourself.
+
+</Callout>
 
 <Callout type="error" title="Do not use pull-down wiring">
   Earlier versions of this guide said a button to 3.3V with a pull-down resistor would also work. It
@@ -29,11 +46,11 @@ The firmware turns on the ESP32's internal pull-up, so a resistor is not strictl
   do nothing**. If you wired your hub that way, rewire it as shown above.
 </Callout>
 
-_Most_ of the GPIO pins on any given ESP32 board should work for E-Stop, however some pins are reserved for special usage and will return an error if you attempt to use them during setup. If you run into that error, adjust your setup to use a different pin with a higher number.
+_Most_ of the GPIO pins on any given ESP32 board should work for E-Stop, however some pins are reserved for special usage and will return an error if you attempt to use them during setup. If you run into that error, pick a different pin that your [board's page](../../hardware/boards) or its pinout shows as free for general use. Setup accepting a pin does not guarantee that it is safe to use.
 
 Note down which GPIO pins you soldered to, as you will need to enter them during setup in a later step.
 
-For example, if you bought a [Wemos Lolin S3](../../hardware/boards/wemos/lolin-s3) , connect one switch leg to a Ground pin and the other switch leg to Pin 10. If you use the resistor, connect it between Pin 10 and 3.3V.
+For example, if you bought a [Wemos Lolin S3](../../hardware/boards/wemos/lolin-s3) , connect one switch leg to a Ground pin and the other switch leg to Pin 10. Then connect the recommended 10k resistor between Pin 10 and 3.3V.
 
 Best effort list of web serial terminals available for your convenience:
 

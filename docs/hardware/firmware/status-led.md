@@ -3,6 +3,7 @@ title: Visual Status LED Patterns
 description: Blink patterns used by the firmware's status LED to communicate device state.
 icon: Lightbulb
 # TODO(fw-per-release): LED patterns and timings were checked against 1.6.0.
+# TODO(fw-next-stable): remove the notes about Critical Error and Wi-Fi Scanning once stable firmware uses them.
 ---
 
 The firmware uses prioritized repeating patterns to convey device state via:
@@ -14,31 +15,33 @@ Time values are in milliseconds. Patterns loop continuously. Priority means only
 
 ## Priority Order (highest → lowest)
 
-1. Critical Error
+1. Critical Error (non-stable firmware only)
 2. Emergency Stop Awaiting Release
 3. Emergency Stop Clearing
 4. Emergency Stopped
 5. WebSocket Connected
 6. Has IP (Wi‑Fi connected, no WebSocket)
-7. Wi‑Fi Scanning
+7. Wi‑Fi Scanning (non-stable firmware only)
 8. Wi‑Fi Disconnected (fallback)
+
+Firmware 1.6.0 contains the Critical Error and Wi‑Fi Scanning patterns but never shows them. They only work on non-stable firmware (`develop` branch).
 
 (An extra “WebSocket Can’t Connect” pattern exists in code but is not selected anywhere.)
 
 ## Pattern Reference
 
-| State                           | Built‑in LED Pattern                            | RGB Pattern (Color)                       | Meaning                                       |
-| ------------------------------- | ----------------------------------------------- | ----------------------------------------- | --------------------------------------------- |
-| Critical Error                  | 100 on / 100 off                                | 100 on / 100 off (Red 255,0,0)            | Fatal condition – requires attention          |
-| Emergency Stop Awaiting Release | 100 on / 100 off                                | 150 on / 150 off (Green 0,255,0)          | Held long enough, release the button to reset |
-| Emergency Stop Clearing         | 200 on / 200 off                                | 400 fade in and out (Orange 255,165,0)    | Button held, keep holding (5 seconds total)   |
-| Emergency Stopped               | 500 on / 500 off                                | 500 on / 500 off (Red 255,0,0)            | E‑Stop engaged                                |
-| WebSocket Connected             | 100 on / 10,000 off                             | 100 on / 10,000 off (Green 0,255,0)       | Fully online (gateway session active)         |
-| Has IP (no WebSocket)           | 100 on /100 off /100 on /700 off (double blink) | Same timing (Orange 255,165,0)            | Network OK, backend not connected             |
-| Wi‑Fi Scanning                  | 4× (100 on /100 off) then 700 off               | Same timing (Light Blue 0,50,255)         | Actively scanning for networks                |
-| Wi‑Fi Disconnected              | 3× (100 on /100 off) then 700 off               | Same timing (Blue 0,0,255)                | Not associated to Wi‑Fi                       |
-| Status OK (dual LED mode only)  | Solid ON                                        | (RGB still shows its prioritized pattern) | Exact healthy flag set                        |
-| Not pure OK (dual LED mode)     | Solid OFF                                       | (RGB shows prioritized pattern)           | Any deviation from healthy mask               |
+| State                           | Built‑in LED Pattern                            | RGB Pattern (Color)                       | Meaning                                                         |
+| ------------------------------- | ----------------------------------------------- | ----------------------------------------- | --------------------------------------------------------------- |
+| Critical Error                  | 100 on / 100 off                                | 100 on / 100 off (Red 255,0,0)            | Fatal condition – requires attention (non-stable firmware only) |
+| Emergency Stop Awaiting Release | 100 on / 100 off                                | 150 on / 150 off (Green 0,255,0)          | Held long enough, release the button to reset                   |
+| Emergency Stop Clearing         | 200 on / 200 off                                | 400 fade in and out (Orange 255,165,0)    | Button held, keep holding (5 seconds total)                     |
+| Emergency Stopped               | 500 on / 500 off                                | 500 on / 500 off (Red 255,0,0)            | E‑Stop engaged                                                  |
+| WebSocket Connected             | 100 on / 10,000 off                             | 100 on / 10,000 off (Green 0,255,0)       | Fully online (gateway session active)                           |
+| Has IP (no WebSocket)           | 100 on /100 off /100 on /700 off (double blink) | Same timing (Orange 255,165,0)            | Network OK, backend not connected                               |
+| Wi‑Fi Scanning                  | 4× (100 on /100 off) then 700 off               | Same timing (Light Blue 0,50,255)         | Actively scanning for networks (non-stable firmware only)       |
+| Wi‑Fi Disconnected              | 3× (100 on /100 off) then 700 off               | Same timing (Blue 0,0,255)                | Not associated to Wi‑Fi                                         |
+| Status OK (dual LED mode only)  | Solid ON                                        | (RGB still shows its prioritized pattern) | Exact healthy flag set                                          |
+| Not pure OK (dual LED mode)     | Solid OFF                                       | (RGB shows prioritized pattern)           | Any deviation from healthy mask                                 |
 
 ### Flag to Pattern Mapping
 
