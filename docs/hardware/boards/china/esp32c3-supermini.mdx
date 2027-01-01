@@ -13,9 +13,9 @@ icon: Cpu
 ---
 
 <Callout type="info" title="Needs non-stable firmware">
-  This board is not supported by the stable firmware yet and still needs testing on real hardware.
-  To try it early, [build the `develop` firmware yourself](/dev/contributing/compile-firmware) with
-  the board name `ESP32-C3-SuperMini`.
+  This board is not supported by the stable firmware yet and still needs more testing on real
+  hardware. To try it early, [build the `develop` firmware
+  yourself](/dev/contributing/compile-firmware) with the board name `ESP32-C3-SuperMini`.
 </Callout>
 
 ## Specifications
@@ -23,6 +23,12 @@ icon: Cpu
 - ESP32-C3
 - 4MB Flash
 - USB Type C (native USB)
+
+## WiFi range
+
+Some of these boards have a poorly matched antenna, and at full WiFi power their setup network can't be seen, even up close. The firmware limits WiFi transmit power to 10 dBm on this board to avoid this.
+
+The limit shortens the WiFi range on boards with a good antenna, so keep the hub closer to your router. The range of the 433 MHz transmitter is not affected.
 
 ## Pinout
 
